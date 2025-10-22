@@ -1,12 +1,25 @@
-# React + Vite
+# SP-Express — Strona główna
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing page / strona główna zbudowana w **React + Vite + SCSS** dla marki **SP-Express**.  
+Zawiera sekcje prezentujące firmę, usługi (LitePack, Palety), CTA i kontakt.
 
-Currently, two official plugins are available:
+## 🚀 Tech stack
+- React 18
+- Vite
+- SCSS (moduły / struktura komponentowa)
+- i18n (pliki `src/locales/*.json`) — opcjonalnie, jeśli używasz
+- Mobile-first, responsywny layout
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧩 Features
+- Szybki build Vite (code-split, cache-busting)
+- Czysty, dostępny UI (ARIA, focus states)
+- Gotowa konfiguracja pod **root domeny** (`/`)
+- SEO meta + Open Graph + favicony + manifest
+- Przygotowane podstrony usług (linki do `/litepack`, `/palety`)
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📦 Scripts
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
