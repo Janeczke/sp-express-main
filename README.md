@@ -1,21 +1,21 @@
-# SP-Express — Strona główna
+# SP-Express — Main Website
 
-Landing page / strona główna zbudowana w **React + Vite + SCSS** dla marki **SP-Express**.  
-Zawiera sekcje prezentujące firmę, usługi (LitePack, Palety), CTA i kontakt.
+Landing page / main corporate website built with **React + Vite + SCSS** for the **SP-Express** logistics brand.  
+It serves as the entry point to all SP-Express services (LitePack, Palety, etc.), featuring brand presentation, CTA, and contact section.
 
 ## 🚀 Tech stack
-- React 18
-- Vite
-- SCSS (moduły / struktura komponentowa)
-- i18n (pliki `src/locales/*.json`) — opcjonalnie, jeśli używasz
-- Mobile-first, responsywny layout
+- React 18  
+- Vite  
+- SCSS modules (component-based structure)  
+- i18n (via `src/locales/*.json`)  
+- Fully responsive (mobile-first design)
 
 ## 🧩 Features
-- Szybki build Vite (code-split, cache-busting)
-- Czysty, dostępny UI (ARIA, focus states)
-- Gotowa konfiguracja pod **root domeny** (`/`)
-- SEO meta + Open Graph + favicony + manifest
-- Przygotowane podstrony usług (linki do `/litepack`, `/palety`)
+- Lightning-fast Vite build (code-splitting, cache busting)  
+- Clean, accessible UI (ARIA-ready)  
+- Configured for **root domain deployment** (`/`)  
+- SEO-ready (meta, Open Graph, Twitter tags, favicon, manifest)  
+- Includes navigation to all sub-services (`/litepack`, `/palety`)
 
 ## 📦 Scripts
 ```bash
