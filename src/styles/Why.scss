@@ -12,9 +12,8 @@
   }
 
   &__title {
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    font-weight: 900;
-    text-transform: uppercase;
+    font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+    font-weight: 700;
     line-height: 1;
     margin: 0 0 1rem;
     position: relative;
@@ -120,14 +119,14 @@
 
   &__step-title {
     margin: 0 0 .35rem;
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
     font-weight: 800;
     line-height: 1.25;
   }
 
   &__step-text {
     margin: 0;
-    font-size: clamp(.95rem, 1.6vw, 1.05rem);
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
     line-height: 1.6;
     opacity: .9;
     max-width: 42ch;

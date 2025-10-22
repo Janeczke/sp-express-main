@@ -15,6 +15,9 @@ export default function PillNav() {
     { id: "sponsors", label: t("nav.sponsors") },
     { id: "services", label: t("nav.why") },
     { id: "contact",  label: t("nav.contact") },
+    { external: true, href: "https://sp-express.pl/palety", label:"Palety"},
+    { external: true, href: "https://sp-express.pl/litepack", label:"LitePack"},
+
   ];
 
   const [active, setActive] = useState(null);
@@ -84,17 +87,30 @@ export default function PillNav() {
         </button>
 
         <div className="pillnav__links" role="tablist">
-          {LINKS.map((link) => (
-            <button
-              key={link.id}
-              className={`pillnav__link ${active === link.id ? "is-active" : ""}`}
-              onClick={() => scrollTo(link.id)}
-              role="tab"
-              aria-selected={active === link.id}
-            >
-              {link.label}
-            </button>
-          ))}
+          {LINKS.map((link) =>
+  link.external ? (
+    <a
+      key={link.href}
+      className="pillnav__link"
+      href={link.href}
+      target="_self"
+      rel="noopener noreferrer"
+    >
+      {link.label}
+    </a>
+  ) : (
+    <button
+      key={link.id}
+      className={`pillnav__link ${active === link.id ? "is-active" : ""}`}
+      onClick={() => scrollTo(link.id)}
+      role="tab"
+      aria-selected={active === link.id}
+    >
+      {link.label}
+    </button>
+  )
+)}
+
         </div>
 
         <a
@@ -135,16 +151,28 @@ export default function PillNav() {
         </div>
 
         <nav className="pillnav__drawer-links" aria-label="Menu mobilne">
-          {LINKS.map((link, i) => (
-            <button
-              key={link.id}
-              ref={i === 0 ? firstLinkRef : null}
-              className={`pillnav__drawer-link ${active === link.id ? "is-active" : ""}`}
-              onClick={() => navigateTo(link.id)}
-            >
-              {link.label}
-            </button>
-          ))}
+          {LINKS.map((link, i) =>
+  link.external ? (
+    <a
+      key={link.href}
+      href={link.href}
+      className="pillnav__drawer-link"
+      onClick={() => setOpen(false)}
+    >
+      {link.label}
+    </a>
+  ) : (
+    <button
+      key={link.id}
+      ref={i === 0 ? firstLinkRef : null}
+      className={`pillnav__drawer-link ${active === link.id ? "is-active" : ""}`}
+      onClick={() => navigateTo(link.id)}
+    >
+      {link.label}
+    </button>
+  )
+)}
+
           <a className="pillnav__drawer-login" href="https://sp.express/site/login">
   <PersonIcon /> {t("nav.login")}
 </a>

@@ -79,6 +79,7 @@
   opacity: 0.9;
   transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
   color: #eee;
+  text-decoration: none;
 
   &:hover {
     background: rgba(255, 255, 255, 0.08);
@@ -127,6 +128,7 @@
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
   transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  
 
   &:hover {
     transform: translateY(-1px);
@@ -223,6 +225,7 @@
   letter-spacing: 0.02em;
   border: 1px solid rgba(255, 255, 255, 0.09);
   transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
 
   &:hover,
   &:focus-visible {
@@ -298,7 +301,7 @@
 
 @media (min-width: 1280px) {
   .pillnav {
-    width: min(92vw, 920px);
+    width: min(92vw, 980px);
   }
 }
 

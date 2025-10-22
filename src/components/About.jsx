@@ -116,8 +116,7 @@ export default function About() {
           </p>
         </div>
       </div>
-
-      {/* KARTY */}
+      
       <div className="about__features">
         <FlipCard
           icon={<img src="/icons/trending.svg" alt="" />}
