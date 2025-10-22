@@ -1,0 +1,45 @@
+.blurtext {
+  --stagger: 22ms;
+  --blur-from: 8px;
+  --y-from: 10px;
+  display: inline-block;
+  line-height: 1.1;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-size: clamp(1.6rem, 4.8vw, 2.5rem);
+  color: black;
+  will-change: transform, filter, opacity;
+}
+
+.blurtext__char {
+  display: inline-block;
+  filter: blur(var(--blur-from));
+  transform: translateY(var(--y-from));
+  opacity: 0;
+  transition:
+    filter .6s ease,
+    transform .6s ease,
+    opacity .6s ease;
+  transition-delay: calc(var(--i) * var(--stagger));
+}
+
+.blurtext.is-visible .blurtext__char {
+  filter: blur(0);
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.blurtext__char.is-space {
+  width: .4em;
+  filter: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+.blurtext--light { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blurtext__char { transition: none !important; filter: none !important; transform: none !important; opacity: 1 !important; }
+}

@@ -1,0 +1,76 @@
+.logoloop {
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.logoloop__track {
+  display: flex;
+  flex-wrap: nowrap;
+  will-change: transform;
+}
+
+.logoloop__list {
+  display: flex;
+  align-items: center;
+  gap: var(--logoloop-gap, 32px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.logoloop__list::after {
+  content: "";
+  display: block;
+  width: var(--logoloop-gap, 32px);
+  height: 1px;
+}
+
+
+.logoloop__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.logoloop__item img,
+.logoloop__node {
+  height: var(--logoloop-logoHeight, 60px);
+  width: auto;
+  display: block;
+  transition: transform 0.25s ease;
+  pointer-events: none;
+}
+
+.logoloop__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 45%;
+}
+
+.logoloop--scale-hover .logoloop__item:hover img,
+.logoloop--scale-hover .logoloop__item:hover .logoloop__node {
+  transform: scale(1.07);
+  pointer-events: auto;
+}
+
+.logoloop--fade::before,
+.logoloop--fade::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 64px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.logoloop--fade::before {
+  left: 0;
+  background: linear-gradient(to right, var(--logoloop-fadeColor, #111), transparent);
+}
+.logoloop--fade::after {
+  right: 0;
+  background: linear-gradient(to left, var(--logoloop-fadeColor, #111), transparent);
+}

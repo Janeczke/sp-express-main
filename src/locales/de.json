@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "about": "Über uns",
+    "services": "Dienstleistungen",
+    "sponsors": "Partner",
+    "contact": "Kontakt",
+    "login": "Anmelden"
+  },
+
+  "sponsors": {
+    "title": "DIE GRÖSSTEN KURIERUNTERNEHMEN AN EINEM ORT",
+    "aria": "Logos unserer Logistikpartner"
+  },
+
+  "why": {
+    "title": "DIENSTLEISTUNGEN",
+    "lead": "Bei SP Express wissen wir, dass Erfolg im E-Commerce auf effizienter, reibungsloser Logistik basiert. Deshalb bieten wir ein umfassendes Leistungspaket, das mit Ihrem Wachstum skaliert und gleichzeitig die Umweltbelastung minimiert – von der Lagerhaltung bis zur Haustür Ihrer Kundschaft.",
+    "steps": [
+      {
+        "title": "Fulfillment",
+        "text": "Wir übernehmen den gesamten Logistikprozess, damit Sie sich auf das Wachstum Ihres Geschäfts konzentrieren können."
+      },
+      {
+        "title": "Internationale Lieferungen",
+        "text": "Unsere Stärke liegt in einem weltweiten Netzwerk aus über 200 Logistikpartnern. So erreichen wir Kundinnen und Kunden in nahezu jeder Region – schnell, sicher und zu wettbewerbsfähigen Preisen."
+      },
+      {
+        "title": "Retourenabwicklung für Verbraucher",
+        "text": "Einfache Rücksendungen erhöhen die Kundenzufriedenheit. Unser System ermöglicht bequeme Etikettenerstellung und Abgabe in über 110.000 Annahmestellen in 26 EU-Ländern und der Schweiz."
+      },
+      {
+        "title": "Umweltfreundliche Lösungen",
+        "text": "Nachhaltigkeit ist ein zentraler Bestandteil unseres Handelns. Wir reduzieren Emissionen messbar und setzen auf echte, transparente Maßnahmen statt bloßer Schlagworte."
+      }
+    ]
+  },
+
+  "scrollstack": {
+    "title": "WARUM SPX?",
+    "lead": "Aus Hunderten Logistikanbietern die richtige Wahl zu treffen, ist nicht leicht. SP Express überzeugt durch einen klaren, nachhaltigen Ansatz und messbare Vorteile.",
+    "cards": [
+      {
+        "title": "Ökologie in unserer DNA",
+        "text": "Wir priorisieren Umweltverträglichkeit – mit überprüfbaren Zielen und echten Emissionssenkungen."
+      },
+      {
+        "title": "Riesiges Partnernetzwerk",
+        "text": "Durch über 200 Logistikpartner bieten wir eine Reichweite, die andere selten erreichen."
+      },
+      {
+        "title": "Einfache, integrierte Lösungen",
+        "text": "Intuitive Systeme und API-Anbindung für eine reibungslose Integration in Ihren E-Commerce-Stack."
+      },
+      {
+        "title": "Optimierte Logistik",
+        "text": "Lokale Hubs und Konsolidierung sorgen für volle Fahrzeuge, geringere Kosten und weniger CO₂."
+      },
+      {
+        "title": "Komplettes Fulfillment",
+        "text": "Wir entlasten Ihr Team entlang der gesamten Prozesskette – Sie fokussieren Ihr Wachstum."
+      }
+    ]
+  },
+
+  "about": {
+    "title": "Über uns",
+    "p1": "<strong>Unsere Anfänge</strong> reichen bis ins Jahr 2011 zurück. Aus der Leidenschaft für Logistik und dem Wunsch nach einer nachhaltigeren Zukunft entstand ein junges, erfahrenes Team, das Wissen aus verschiedenen Bereichen vereint und innovative Services liefert.",
+    "p2": "<strong>Als SP Express</strong> sind wir Ihr Partner für globale E-Commerce-Logistik – mit einem klaren Fokus auf Nachhaltigkeit. Wir glauben, dass sich wirtschaftlicher Erfolg und Umweltschutz nicht ausschließen.",
+    "p3": "<strong>Unsere Mission:</strong> Wir unterstützen E-Commerce-Unternehmen mit ökologischen, wirtschaftlichen und effizienten Logistiklösungen weltweit – und fördern aktiv nachhaltiges Wirtschaften.",
+    "p4": "<strong>Unsere Vision:</strong> Jede E-Commerce-Sendung soll klimaneutral an jeden Ort der Welt zugestellt werden. Dafür wollen wir zum führenden Anbieter grüner Logistik werden.",
+    "stats": {
+      "years": "JAHRE AM MARKT",
+      "markets": "EUROPÄISCHE MÄRKTE",
+      "operators": "LOGISTIKPARTNER",
+      "clients": "KUNDEN"
+    }
+  },
+
+  "contact": {
+    "title": "Kontakt",
+    "subtitle": "Schreiben Sie uns – wir melden uns so schnell wie möglich.",
+    "fields": {
+      "name": "Vor- und Nachname *",
+      "email": "E-Mail *",
+      "company": "Firma",
+      "phone": "Telefon",
+      "message": "Nachricht *"
+    },
+    "placeholders": {
+      "name": "Name",
+      "email": "E-Mail",
+      "company": "Firmenname",
+      "phone": "Telefonnummer",
+      "message": "Ein paar Sätze zum Anliegen…"
+    },
+    "consent": "Ich willige in die Verarbeitung meiner personenbezogenen Daten zum Zweck der Kontaktaufnahme ein (DSGVO).",
+    "send": "Senden",
+    "sending": "Senden…",
+    "success": "Vielen Dank! Ihre Nachricht wurde gesendet.",
+    "error": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    "errors": {
+      "consent": "Bitte stimmen Sie der Datenverarbeitung zu."
+    }
+  },
+
+  "footer": {
+    "companyData": "UNTERNEHMENSDATEN",
+    "contact": "KONTAKT",
+    "general": "ALLGEMEIN",
+    "rights": "Alle Rechte vorbehalten",
+    "design": "Design & Entwicklung",
+    "downloads": "Downloads",
+    "address": "Adresse",
+    "nip": "USt-IdNr.",
+    "regon": "REGON",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "social": "Social Media",
+    "language": "SPRACHE",
+    "rememberChoice": "Wir merken uns Ihre Auswahl in diesem Browser."
+  }
+}

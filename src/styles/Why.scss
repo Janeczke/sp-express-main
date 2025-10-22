@@ -1,0 +1,190 @@
+.why {
+  background: #fff;
+  color: #111;
+  padding: clamp(48px, 8vw, 96px) 0;
+
+  /* globalny rozmiar znaczników (ikona lub kropka) */
+  --icon-size: clamp(40px, 4.8vw, 56px);
+
+  &__container {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin: 0 0 1rem;
+    position: relative;
+    padding-left: 20px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: #007c00;
+      border-radius: 2px;
+    }
+  }
+
+  &__lead {
+    margin: 0 0 2.5rem;
+    max-width: 80ch;
+    opacity: .9;
+    line-height: 1.6;
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+  }
+
+  /* ===== HORYZONTALNE KROKI ===== */
+  &__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: clamp(16px, 2vw, 24px);
+    position: relative;
+
+    /* ANIMOWANY PASEK POD IKONAMI */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      top: calc(var(--icon-size) / 2 - 1.5px); /* linia na środku ikony */
+      height: 3px;
+      border-radius: 999px;
+      background: #007c00;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 3.5s ease;
+      z-index: 0;
+    }
+  }
+
+  /* Gdy sekcja jest w widoku – rysuj pasek */
+  &.is-visible .why__steps::before {
+    transform: scaleX(1);
+  }
+
+  &__step {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    padding: 0 clamp(8px, 1vw, 12px);
+    position: relative;
+  }
+
+  /* === IKONA W KÓŁKU === */
+  &__icon {
+    position: relative;
+    z-index: 1;
+    margin: 0 auto clamp(10px, 1.2vw, 14px);
+    width: var(--icon-size);
+    height: var(--icon-size);
+    border-radius: 999px;
+    background: #007c00;
+    box-shadow: 0 6px 18px rgba(0,124,0,.25);
+    display: grid;
+    place-items: center;
+
+    img {
+      width: 64%;
+      height: 64%;
+      object-fit: contain;
+      display: block;
+      filter: brightness(0) invert(1) ; /* jeśli SVG czarne → zrobi się białe; usuń, jeśli masz już białe */
+    }
+  }
+
+  /* DOT jako fallback */
+  &__dot {
+    position: relative;
+    z-index: 1;
+    margin: 0 auto clamp(10px, 1.2vw, 14px);
+    width: var(--icon-size);
+    height: var(--icon-size);
+    border-radius: 999px;
+    background: #007c00;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    box-shadow: 0 6px 18px rgba(0,124,0,.25);
+  }
+
+  &__step-title {
+    margin: 0 0 .35rem;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  &__step-text {
+    margin: 0;
+    font-size: clamp(.95rem, 1.6vw, 1.05rem);
+    line-height: 1.6;
+    opacity: .9;
+    max-width: 42ch;
+    margin-inline: auto;
+  }
+
+  /* ===== RWD ===== */
+  @media (max-width: 1000px) {
+    &__steps {
+      flex-wrap: wrap;
+      row-gap: 28px;
+      column-gap: 18px;
+      justify-content: center;
+
+      &::before { display: none; } /* ukryj pasek w 2 rzędach */
+    }
+    &__step { flex: 1 1 calc(50% - 18px); }
+  }
+
+  @media (max-width: 560px) {
+    &__step { flex: 1 1 100%; }
+  }
+
+  /* prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    &__steps::before {
+      transition: none !important;
+      transform: scaleX(1) !important;
+    }
+  }
+}
+
+/* Wrapper nagłówka */
+.why__header {
+  max-width: 80ch;  /* niech nie leci na całą szerokość */
+}
+
+/* Wariant: nagłówek po prawej */
+.why__header--right {
+  margin-left: auto;   /* dociśnij do prawej krawędzi kontenera */
+  margin-right: 0;
+  text-align: right;
+
+  .why__title {
+    padding-left: 0;      /* wyłącz lewy pasek */
+    padding-right: 20px;  /* dodaj z prawej dla kreski */
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      right: 0;           /* kreska po prawej */
+      left: auto;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: #007c00;
+      border-radius: 2px;
+    }
+  }
+}

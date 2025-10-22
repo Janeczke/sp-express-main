@@ -1,0 +1,153 @@
+{
+  "footer": {
+    "companyData": "DANE FIRMY",
+    "address": "Adres",
+    "regon": "REGON",
+    "nip": "NIP",
+    "contact": "KONTAKT",
+    "phone": "Telefon",
+    "email": "Email",
+    "social": "Media Społecznościowe",
+    "general": "OGÓLNE",
+    "rights": "Wszelkie prawa zastrzeżone",
+    "design": "Design and Development",
+    "downloads": "Do pobrania",
+    "privacy": "Polityka Prywatności (PDF)",
+    "terms": "Regulamin (PDF)",
+    "catalog": "Cennik (PDF)",
+    "language": "JĘZYK",
+    "remember": "Zapamiętamy wybór w tej przeglądarce"
+  },
+
+  "nav": {
+    "about": "O nas",
+    "services": "Usługi",
+    "sponsors": "Sponsorzy",
+    "why": "Dlaczego SPX",
+    "contact": "Kontakt",
+    "login": "Zaloguj się"
+  },
+
+  "about": {
+    "title": "O nas",
+    "left": {
+      "p1": "<bold>Początki naszej działalności</bold> sięgają 2011 roku, z pasji do logistyki i chęci tworzenia lepszej, bardziej zrównoważonej przyszłości. Jesteśmy młodym, ale doświadczonym zespołem ekspertów, którzy łączą wiedzę z różnych dziedzin, aby dostarczać innowacyjne usługi. Chcemy ciągle rozwijać naszą firmę i naszą sieć, tworząc coraz lepsze i bardziej ekologiczne rozwiązania."
+    },
+    "right": {
+      "p1": "<bold>Jako SP Express</bold> jesteśmy Twoim partnerem w globalnej logistyce e-commerce, a zarazem dbamy o zrównoważony rozwój. Wierzymy, że biznes może rozwijać się w harmonii z planetą, a naszym celem jest udowodnienie tego na każdym etapie współpracy.",
+      "p2": "<bold>Nasza Misja:</bold> Wspieramy firmy z branży e-commerce w osiąganiu ich celów biznesowych poprzez dostarczanie ekologicznych, ekonomicznych i wydajnych rozwiązań logistycznych na całym świecie. Aktywnie promujemy zrównoważony biznes, dbając o przyszłość naszej planety.",
+      "p3": "<bold>Nasza Wizja:</bold> Chcemy umożliwić dostarczenie każdej przesyłki e-commerce w dowolne miejsce na ziemi, w sposób neutralny dla klimatu, stając się liderem zielonej logistyki."
+    },
+    "features": [
+      {
+        "title": "Zrównoważony rozwój",
+        "text": "Naszym priorytetem jest minimalizowanie negatywnego wpływu na środowisko."
+      },
+      {
+        "title": "Innowacyjność",
+        "text": "Nieustannie rozwijamy technologie i procesy, aby oferować najbardziej efektywne rozwiązania."
+      },
+      {
+        "title": "Partnerstwo",
+        "text": "Budujemy długotrwałe relacje oparte na zaufaniu i wzajemnym wsparciu."
+      },
+      {
+        "title": "Odpowiedzialność",
+        "text": "Działamy etycznie i transparentnie, biorąc odpowiedzialność za nasze działania."
+      }
+    ],
+    "stats": {
+      "yearsOnMarket": "LAT NA RYNKU",
+      "europeanMarkets": "RYNKÓW EUROPEJSKICH",
+      "operators": "OPERATORÓW",
+      "clients": "KLIENTÓW"
+    }
+    },
+
+    "contact": {
+    "title": "Kontakt",
+    "lead": "Zostaw wiadomość – wrócimy z odpowiedzią tak szybko, jak to możliwe.",
+    "fields": {
+      "name": "Imię i nazwisko",
+      "email": "E-mail",
+      "company": "Firma",
+      "phone": "Telefon",
+      "message": "Wiadomość"
+    },
+    "placeholders": {
+      "name": "Jan Kowalski",
+      "email": "jan.kowalski@example.com",
+      "company": "Nazwa firmy",
+      "phone": "Numer telefonu",
+      "message": "Napisz kilka zdań o sprawie…"
+    },
+    "buttons": {
+      "send": "Wyślij"
+    },
+    "status": {
+      "sending": "Wysyłanie…",
+      "ok": "Dziękujemy! Wiadomość została wysłana.",
+      "error": "Ups! Coś poszło nie tak. Spróbuj ponownie.",
+      "requiredConsent": "Zaznacz zgodę na przetwarzanie danych."
+    },
+    "consent": "Wyrażam zgodę na przetwarzanie moich danych osobowych w celu kontaktu zwrotnego. (RODO)"
+  },
+
+   "why": {
+    "title": "USŁUGI",
+    "lead": "W SP Express rozumiemy, że sukces w e-commerce opiera się na wydajnej i bezproblemowej logistyce. Dlatego oferujemy kompleksowy pakiet usług, który skaluje się wraz z rozwojem Twojej firmy, jednocześnie minimalizując jej wpływ na środowisko. Nasze rozwiązania obejmują pełen łańcuch dostaw — od magazynu po drzwi klienta.",
+    "steps": [
+      {
+        "title": "Fulfillment",
+        "text": "Zajmiemy się całym procesem logistycznym, abyś Ty mógł skupić się na rozwoju swojego biznesu. Nasza usługa fulfillmentu obejmuje:"
+      },
+      {
+        "title": "Dostawy międzynarodowe",
+        "text": "Nasza siła tkwi w rozległej, globalnej sieci logistycznej. Współpracujemy z ponad 200 operatorami na całym świecie, co pozwala nam docierać do klientów w najodleglejszych zakątkach globu, oferując jednocześnie konkurencyjne ceny i optymalizację tras. Bez względu na to, czy Twoja przesyłka ma dotrzeć do sąsiedniego miasta, czy na drugi koniec świata, gwarantujemy szybką i bezpieczną dostawę z pełną transparentnością procesu."
+      },
+      {
+        "title": "Obsługa zwrotów konsumenckich",
+        "text": "Proste i wygodne zwroty to klucz do budowania lojalności klienta. Nasz system zwrotów umożliwia Twoim klientom łatwe generowanie etykiet i nadawanie paczek w ponad 110 000 punktach w 26 krajach UE i Szwajcarii. Ułatwiając proces zwrotów, zwiększasz satysfakcję kupujących, co przekłada się na wyższe wskaźniki konwersji i powracających klientów."
+      },
+      {
+        "title": "Ekologiczne rozwiązania",
+        "text": "Ekologia nie jest dla nas tylko modnym hasłem — to fundamentalna część naszej działalności. Nasze kluczowe inicjatywy ekologiczne to:"
+      }
+    ]
+  },
+
+  "sponsors": {
+    "title": "NAJWIĘKSZE FIRMY KURIERSKIE W JEDNYM MIEJSCU",
+    "aria": "Logotypy partnerów logistycznych"
+  },
+
+   "scrollstack": {
+    "title": "DLACZEGO SPX?",
+    "lead": "Z setek firm logistycznych na rynku, wybór tej właściwej może być trudny. W SP Express wyróżniamy się naszym unikalnym podejściem i konkretnymi przewagami.",
+    "prev": "Poprzednia",
+    "next": "Następna",
+    "dotsAria": "Wybierz kartę",
+    "cards": [
+      {
+        "title": "Ekologia w naszym DNA",
+        "text": "Jesteśmy firmą logistyczną, która stawia ekologię na pierwszym miejscu. Nasze działania są mierzalne, a ich celem jest realne zmniejszenie emisji, nie tylko pozorne."
+      },
+      {
+        "title": "Ogromna sieć partnerów",
+        "text": "Dzięki współpracy z ponad 200 operatorami logistycznymi, oferujemy bezkonkurencyjny zasięg, docierając do miejsc, do których inni nie mają dostępu."
+      },
+      {
+        "title": "Proste i zintegrowane rozwiązania",
+        "text": "Nasze systemy są intuicyjne, a dzięki API możesz łatwo zintegrować naszą usługę ze swoimi systemami e-commerce, automatyzując cały proces wysyłki."
+      },
+      {
+        "title": "Zoptymalizowana logistyka",
+        "text": "Nasza sieć lokalnych oddziałów i system konsolidacji ładunków gwarantują, że przesyłki są transportowane w pełni załadowanymi pojazdami, co minimalizuje koszty i emisje CO2."
+      },
+      {
+        "title": "Kompleksowy fulfillment",
+        "text": "Oferujemy pełną obsługę logistyczną, która odciąży Twój zespół i pozwoli Ci skupić się na tym, co robisz najlepiej – rozwijaniu swojej marki."
+      }
+    ]
+  }
+}

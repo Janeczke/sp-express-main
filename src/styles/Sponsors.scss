@@ -1,0 +1,49 @@
+.sponsors {
+  min-height: 30vh;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2rem;
+  overflow: hidden;
+  text-align: center;
+
+  .sponsors__title {
+    font-weight: 400;
+    text-transform: uppercase;
+    color: black;
+    position: relative;
+    line-height: 1;
+    margin-bottom: 2rem;
+    margin-bottom: 5rem;
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: white;
+  }
+
+  &__loop {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-top: 80px;
+  }
+
+  &__track {
+    display: flex;
+    gap: 3rem;
+  }
+
+  &__logo {
+    flex: 0 0 auto;
+    img {
+      height: 80px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+  }
+}
