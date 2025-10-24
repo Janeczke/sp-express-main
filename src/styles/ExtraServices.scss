@@ -1,0 +1,222 @@
+:root {
+  --svc3d-radius: 320px;
+  --svc3d-card-w: 260px;
+  --svc3d-card-h: 160px;
+  --svc3d-anim-duration: 26s;
+}
+
+.svc3d {
+  background-color: #fff;
+  color: #000;
+  padding: 2.5rem 1rem 3rem;
+  text-align: center;
+}
+
+.svc3d__inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.svc3d__title {
+  font-size: clamp(2.8rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #000;
+  margin: 0 0 2rem;
+}
+
+.svc3d__scene {
+  width: 100%;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  perspective-origin: 50% 50%; /* było 50% 40%, wyrównujemy bardziej na środek */
+  overflow: visible;
+  position: relative;
+}
+
+/* RING obraca się cały czas płynnie */
+.svc3d__ring {
+  position: relative;
+  width: var(--svc3d-card-w);
+  height: var(--svc3d-card-h);
+  transform-style: preserve-3d;
+  animation: svc3d-spin var(--svc3d-anim-duration) linear infinite;
+}
+
+/* Każda "twarz" cylindra */
+.svc3d__face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--svc3d-card-w);
+  height: var(--svc3d-card-h);
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+/* twarz 0 stoi przodem */
+.svc3d__face--0 {
+  transform:
+    translate(-50%, -50%)           /* NAJPIERW wycentruj tę kartę na środku ringa */
+    rotateY(0deg)                   /* potem ustaw kąt */
+    translateZ(var(--svc3d-radius));/* potem odsuń ją od środka "kamery" */
+}
+
+/* twarz 1 lekko w lewo / bok */
+.svc3d__face--1 {
+  transform:
+    translate(-50%, -50%)
+    rotateY(120deg)
+    translateZ(var(--svc3d-radius));
+}
+
+/* twarz 2 lekko w prawo / bok */
+.svc3d__face--2 {
+  transform:
+    translate(-50%, -50%)
+    rotateY(240deg)
+    translateZ(var(--svc3d-radius));
+}
+
+
+/* animacja obracania całego pierścienia */
+@keyframes svc3d-spin {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-360deg);
+  }
+}
+
+/* === WYGLĄD KARTY (to jest ta "LitePack / Palety / In progress") === */
+
+.svc3dCard {
+  width: 100%;
+  min-height: 190px;
+  min-width: 300px;
+  max-width: var(--svc3d-card-w);
+  border: 1px solid #007c00;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.08);
+
+  text-decoration: none;
+  color: #000;
+  padding: 1rem 1.25rem 1.25rem;
+  font-family: inherit;
+  user-select: none;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  transition: box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  /* ważne: musimy blokować super-agresywne klikanie w obracającą się kartę,
+     ale normalnie to działa, tylko user musi trafić :) */
+  pointer-events: auto;
+}
+
+.svc3dCard:not(.svc3dCard--soon):hover {
+  border-color: #007c00;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+
+  .svc3dCard__arrow {
+    color: #007c00;
+  }
+}
+
+.svc3dCard--soon {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.svc3dCard__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.svc3dCard__title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #000;
+  text-wrap: balance;
+}
+
+.svc3dCard__arrow {
+  font-size: 1.1rem;
+  line-height: 1;
+  font-weight: 600;
+  color: #000;
+  transition: color 0.2s ease;
+}
+
+.svc3dCard__badge {
+  background-color: #007c00;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.svc3dCard__desc {
+  color: #444;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+  max-width: 22ch;
+  word-break: break-word;
+}
+
+/* RESPONSYWKA:
+   na mniejszych ekranach 3D sceny jest często mało czytelne,
+   więc przełączamy na zwykłe stackowane karty (bez animacji)
+*/
+@media (max-width: 800px) {
+  .svc3d__scene {
+    perspective: none;
+    height: auto;
+  }
+
+  .svc3d__ring {
+    animation: none;
+    transform: none;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .svc3d__face {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none !important;
+  }
+
+  .svc3dCard {
+    margin: 0 auto;
+    max-width: 320px;
+    width: 90%;
+  }
+}

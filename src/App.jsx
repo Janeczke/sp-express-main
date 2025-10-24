@@ -14,6 +14,7 @@ import BackToTop from "./components/BackToTop";
 import Why from "./components/Why";
 import Contact from "./components/Contact"; 
 import LanguagePrompt from "./components/LanguagePrompt";
+import ExtraServices from "./components/ExtraServices";
 
 function App() {
   const lenisRef = useRef(null);
@@ -54,6 +55,7 @@ function App() {
       <LanguagePrompt />  
       <Hero />
       <About />
+      <ExtraServices />
       <Why />
       <Sponsors />
       <ScrollStack />

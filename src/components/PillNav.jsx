@@ -15,8 +15,8 @@ export default function PillNav() {
     { id: "sponsors", label: t("nav.sponsors") },
     { id: "services", label: t("nav.why") },
     { id: "contact",  label: t("nav.contact") },
-    { external: true, href: "https://sp-express.pl/palety", label:"Palety"},
-    { external: true, href: "https://sp-express.pl/litepack", label:"LitePack"},
+    // { external: true, href: "https://sp-express.pl/palety", label:"Palety"},
+    // { external: true, href: "https://sp-express.pl/litepack", label:"LitePack"},
 
   ];
 
