@@ -119,23 +119,23 @@ export default function About() {
       
       <div className="about__features">
         <FlipCard
-          icon={<img src="/icons/trending.svg" alt="" />}
-          front={t("about.features.0.title")}
+          icon={<img src="/icons/35.svg" alt="" />}
+          // front={t("about.features.0.title")}
           back={t("about.features.0.text")}
         />
         <FlipCard
-          icon={<img src="/icons/innovation.svg" alt="" />}
-          front={t("about.features.1.title")}
+          icon={<img src="/icons/36.svg" alt="" />}
+          // front={t("about.features.1.title")}
           back={t("about.features.1.text")}
         />
         <FlipCard
-          icon={<img src="/icons/handshake.svg" alt="" />}
-          front={t("about.features.2.title")}
+          icon={<img src="/icons/37.svg" alt="" />}
+          // front={t("about.features.2.title")}
           back={t("about.features.2.text")}
         />
         <FlipCard
-          icon={<img src="/icons/hand.svg" alt="" />}
-          front={t("about.features.3.title")}
+          icon={<img src="/icons/38.svg" alt="" />}
+          // front={t("about.features.3.title")}
           back={t("about.features.3.text")}
         />
       </div>

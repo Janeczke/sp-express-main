@@ -177,13 +177,13 @@
     border-radius: 22px;
   }
 
-  .flip__face--front h4 {
-    margin: 0;
-    font-size: clamp(1rem, 1.6vw, 1.125rem);
-    letter-spacing: 0.2px;
-    text-align: center;
-    color: #111111;
-  }
+  // .flip__face--front h4 {
+  //   margin: 0;
+  //   font-size: clamp(1rem, 1.6vw, 1.125rem);
+  //   letter-spacing: 0.2px;
+  //   text-align: center;
+  //   color: #111111;
+  // }
 
   .flip__face--back {
     transform: rotateY(180deg);
@@ -213,9 +213,10 @@
   }
 
   .flip__icon img {
-    width: clamp(40px, 6vw, 64px);
+    width: clamp(120px, 6vw, 64px);
     height: auto;
     object-fit: contain;
+    margin-top: 15px;
   }
 
   .flip__face--front h4 {
