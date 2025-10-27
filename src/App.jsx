@@ -15,6 +15,7 @@ import Why from "./components/Why";
 import Contact from "./components/Contact"; 
 import LanguagePrompt from "./components/LanguagePrompt";
 import ExtraServices from "./components/ExtraServices";
+// import TruckField from "./components/TruckField";
 
 function App() {
   const lenisRef = useRef(null);
@@ -51,6 +52,7 @@ function App() {
   return (
     <>
       <Preloader minTime={800} />
+      {/* <TruckField /> */}
       <PillNav />
       <LanguagePrompt />  
       <Hero />

@@ -1,0 +1,45 @@
+.truckField {
+  position: fixed;
+  inset: 0;
+  z-index: 0; /* ważne: pod całą treścią */
+  pointer-events: none; /* żeby nie blokować klikania na stronie */
+  overflow: hidden;
+}
+
+/* każdy tir */
+.truckSprite {
+  position: absolute;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4));
+  opacity: 0.6; /* globalna przygaszka żeby nie odwracał uwagi za mocno */
+  transition: opacity 0.2s linear;
+  mix-blend-mode: lighten; /* lekko "wtapia" się w tło ciemnych sekcji */
+}
+
+/* zielonkawy glow pod tirem */
+.truckSprite__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(0deg);
+  border-radius: 50%;
+  filter: blur(16px);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.truckIcon {
+  /* nic specjalnego, ale można dodać delikatną interpolację */
+  transition: transform 0.1s linear;
+}
+
+/* responsywka: na telefonach możemy zredukować chaos */
+@media (max-width: 600px) {
+  .truckField {
+    opacity: 0.4;
+  }
+  .truckSprite {
+    opacity: 0.4;
+  }
+}
