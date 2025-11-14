@@ -19,16 +19,13 @@ export default function PillNav() {
 
   const [active, setActive] = useState(null);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // NEW: czy navbar jest już odsłonięty
-  const [revealed, setRevealed] = useState(false);
-
-  // refs for animated highlight "bar"
   const linksWrapRef = useRef(null);
   const highlightRef = useRef(null);
   const firstLinkRef = useRef(null);
 
-  // observe sections to know which link is active
+  // Active section tracking
   useEffect(() => {
     const ids = ['hero', ...LINKS.map((l) => l.id)];
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
@@ -50,7 +47,7 @@ export default function PillNav() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // lock scroll + focus mgmt for drawer
+  // Drawer lock + focus
   useEffect(() => {
     if (open) {
       document.documentElement.classList.add('is-nav-open');
@@ -65,7 +62,7 @@ export default function PillNav() {
     return () => document.removeEventListener('keydown', onEsc);
   }, [open]);
 
-  // smooth scroll helper
+  // Smooth scroll helper
   const smoothScrollTo = (id, delay = 0) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -88,7 +85,7 @@ export default function PillNav() {
     smoothScrollTo(id, 260);
   };
 
-  // move / size the green highlight "indicator"
+  // Move the green indicator under active link
   useEffect(() => {
     if (!linksWrapRef.current || !highlightRef.current) return;
 
@@ -103,22 +100,14 @@ export default function PillNav() {
       highlightRef.current.style.width = `${offsetWidth}px`;
       highlightRef.current.style.height = `${offsetHeight}px`;
     } else {
-      // hero (brak aktywnej sekcji)
       highlightRef.current.style.opacity = '0';
     }
   }, [active]);
 
-  // NEW: reveal navbar po pierwszym scrollu
+  // Darken bar when scrolled
   useEffect(() => {
-    const onScroll = () => {
-      if (window.scrollY > 40) {
-        setRevealed(true);
-      } else {
-        // jeżeli chcesz żeby znikał znów jak wrócisz na samą górę, odkomentuj:
-        // setRevealed(false);
-      }
-    };
-    onScroll(); // wywołaj od razu przy mount (gdy ktoś odświeży w środku strony)
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -126,67 +115,68 @@ export default function PillNav() {
   return (
     <>
       <nav
-        className={`pillnav ${revealed ? 'pillnav--revealed' : ''}`}
+        className={`pillnav ${scrolled ? 'pillnav--scrolled' : ''}`}
         role="navigation"
         aria-label="Główna nawigacja"
       >
-        {/* Logo */}
-        <button
-          className="pillnav__logo"
-          onClick={() => onDesktopNavClick('hero')}
-          aria-label="Przejdź do początku"
-        >
-          <img src="/navbar/SPX_RGB.png" alt="SPX" />
-        </button>
+        <div className="pillnav__bar">
+          {/* Left: Logo */}
+          <button
+            className="pillnav__logo"
+            onClick={() => onDesktopNavClick('hero')}
+            aria-label="Przejdź do początku"
+          >
+            <img src="/navbar/SPX_RGBW.png" alt="SPX" />
+          </button>
 
-        {/* Links + indicator */}
-        <div className="pillnav__links" role="tablist" ref={linksWrapRef}>
-          <span className="pillnav__indicator" ref={highlightRef} aria-hidden="true" />
+          {/* Center: Links */}
+          <div className="pillnav__links" role="tablist" ref={linksWrapRef}>
+            <span className="pillnav__indicator" ref={highlightRef} aria-hidden="true" />
+            {LINKS.map((link) =>
+              link.external ? (
+                <a
+                  key={link.href}
+                  className="pillnav__link"
+                  data-id={link.id || ''}
+                  href={link.href}
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <button
+                  key={link.id}
+                  className={`pillnav__link ${active === link.id ? 'is-active' : ''}`}
+                  data-id={link.id}
+                  onClick={() => onDesktopNavClick(link.id)}
+                  role="tab"
+                  aria-selected={active === link.id}
+                >
+                  {link.label}
+                </button>
+              )
+            )}
+          </div>
 
-          {LINKS.map((link) =>
-            link.external ? (
-              <a
-                key={link.href}
-                className="pillnav__link"
-                data-id={link.id || ''}
-                href={link.href}
-                target="_self"
-                rel="noopener noreferrer"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <button
-                key={link.id}
-                className={`pillnav__link ${active === link.id ? 'is-active' : ''}`}
-                data-id={link.id}
-                onClick={() => onDesktopNavClick(link.id)}
-                role="tab"
-                aria-selected={active === link.id}
-              >
-                {link.label}
-              </button>
-            )
-          )}
+          {/* Right: Actions */}
+          <div className="pillnav__actions">
+            <a
+              className="pillnav__btn"
+              href="https://sp.express/site/login"
+              aria-label="Zaloguj się"
+            >
+              <PersonIcon fontSize="large" />
+            </a>
+            <LangSwitch className="pillnav__lang" />
+            <button
+              className="pillnav__hamburger"
+              aria-label="Otwórz menu"
+              aria-expanded={open}
+              onClick={() => setOpen(true)}
+            >
+              <MenuIcon />
+            </button>
+          </div>
         </div>
-
-        {/* Login */}
-        <a className="pillnav__btn" href="https://sp.express/site/login" aria-label="Zaloguj się">
-          <PersonIcon fontSize="large" />
-        </a>
-
-        {/* Lang */}
-        <LangSwitch className="pillnav__lang" />
-
-        {/* Hamburger */}
-        <button
-          className="pillnav__hamburger"
-          aria-label="Otwórz menu"
-          aria-expanded={open}
-          onClick={() => setOpen(true)}
-        >
-          <MenuIcon />
-        </button>
       </nav>
 
       {/* Backdrop */}
@@ -199,11 +189,7 @@ export default function PillNav() {
       {/* Drawer */}
       <aside className={`pillnav__drawer ${open ? 'is-open' : ''}`} role="dialog" aria-modal="true">
         <div className="pillnav__drawer-head">
-          <button
-            className="pillnav__close"
-            onClick={() => setOpen(false)}
-            aria-label="Zamknij menu"
-          >
+          <button className="pillnav__close" onClick={() => setOpen(false)} aria-label="Zamknij">
             <CloseIcon />
           </button>
           <img src="/navbar/SPX_RGBW.png" alt="SPX" className="pillnav__drawer-logo" />

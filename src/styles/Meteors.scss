@@ -1,0 +1,45 @@
+.meteors {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3; // <- BYŁO -3, dajemy 3
+}
+
+/* subtelne meteory lecące skośnie w stronę "planety" */
+.meteor {
+  position: absolute;
+  top: var(--meteor-top);
+  left: var(--meteor-left);
+
+  width: 90px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(225deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+  opacity: 0;
+
+  transform-origin: left center;
+  transform: rotate(-18deg);
+
+  animation-name: meteorTrail;
+  animation-duration: var(--meteor-duration);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-delay: var(--meteor-delay);
+}
+
+@keyframes meteorTrail {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-18deg);
+  }
+  18% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    /* lecą lekko po skosie w dół, w stronę horyzontu */
+    transform: translate3d(-28vw, 42vh, 0) rotate(-18deg);
+  }
+}

@@ -1,227 +1,210 @@
 /* ===== TOKENS ===== */
-$clr-bg-chip: rgba(10, 11, 12, 0.6);
-$clr-bg-chip-grad-start: rgba(15, 16, 18, 0.8);
-$clr-bg-chip-grad-end: rgba(5, 6, 7, 0.4);
-
-$clr-border-chip: rgba(0, 124, 0, 0.4);
-$clr-border-chip-soft: rgba(255, 255, 255, 0.08);
-
-$clr-text: #eee;
+$clr-text: #eaeef1;
+$clr-fg-dim: rgba(234, 238, 241, 0.75);
 $clr-accent: #007c00;
-$clr-accent-solid: #007c00;
-$clr-accent-bg: rgba(0, 124, 0, 0.12);
-
 $radius-pill: 9999px;
 $radius-card: 12px;
 
-$shadow-chip: 0 24px 48px rgba(0, 0, 0, 0.6), 0 2px 2px rgba(255, 255, 255, 0.05) inset,
-  0 0 24px rgba(0, 124, 0, 0.18);
-
-$shadow-card-hover: 0 16px 32px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 124, 0, 0.4);
-
-/* ===== NAV WRAPPER ===== */
+/* ===== ROOT BAR (fixed, full width, glass) ===== */
 .pillnav {
   position: fixed;
-  top: 18px;
-  left: 50%;
-  transform: translate(-50%, -120%);
-  opacity: 0;
-  z-index: 2000;
-
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  height: 56px;
-  padding: 8px;
-  width: min(95vw, 780px);
-
-  border-radius: 9999px;
-  /* zamiast szkła → półtransparentny ciemny panel */
-  background: rgba(3, 3, 3, 0.45);
-  /* lekki gradient żeby nie było nudno */
-  background-image: linear-gradient(
-    140deg,
-    rgba(0, 124, 0, 0.08) 0%,
-    rgba(0, 0, 0, 0) 35%,
-    rgba(0, 0, 0, 0.35) 100%
-  );
-  border: 1px solid rgba(0, 124, 0, 0.45);
-
-  /* wywaliłem mocny blur */
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-
-  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 124, 0, 0.12);
-
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease,
-    border-color 0.2s ease;
-
-  background-color: rgba(0, 0, 0, 0.38); // półprzezroczyste
-  background-blend-mode: overlay;
-  backdrop-filter: blur(2px); // <— najważniejsze
-}
-
-.pillnav--revealed {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-.pillnav--revealed {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-/* ===== LOGO BTN ===== */
-.pillnav__logo {
-  width: 40px;
-  height: 40px;
-  border-radius: $radius-pill;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #fff;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  padding: 0;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-
-  img {
-    width: 26px;
-    height: 26px;
-    object-fit: contain;
-  }
-
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  }
-}
-
-/* ===== LINKS WRAP ===== */
-.pillnav__links {
-  position: relative;
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* ===== MOVING INDICATOR ===== */
-.pillnav__indicator {
-  position: absolute;
   top: 0;
   left: 0;
-  border-radius: 9999px;
+  right: 0;
+  z-index: 2000;
+  height: 64px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.pillnav__bar {
+  height: 64px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* subtelny glass-morphism jak w templacie */
+  background: rgba(6, 6, 7, 0.78);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* lekko ciemniej po scrollu */
+.pillnav--scrolled .pillnav__bar {
+  background: rgba(6, 6, 7, 0.9);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* ===== LEFT: logo (bez wielkiego kółka) ===== */
+.pillnav__logo {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  img {
+    height: 56px;
+    width: auto;
+    display: block;
+  }
+}
+
+/* ===== CENTER: links + indicator ===== */
+.pillnav__links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.pillnav__indicator {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  border-radius: $radius-pill;
   background: rgba(0, 124, 0, 0.12);
-  border: 1px solid rgba(0, 124, 0, 0.6);
+  border: 1px solid rgba(0, 124, 0, 0.55);
   pointer-events: none;
   opacity: 0;
-  overflow: hidden; // <-- kluczowe, żeby cień nie wychodził prostokątnie
-
-  /* zmieniamy cień na zaokrąglony i miękki */
   box-shadow: 0 0 12px rgba(0, 124, 0, 0.45), 0 0 24px rgba(0, 124, 0, 0.35) inset;
-
   transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
     width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.25s ease;
-
+    opacity 0.2s ease;
   z-index: 0;
 }
 
-/* ===== LINKS ===== */
 .pillnav__link {
   position: relative;
   z-index: 1;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: #f5f7fa;
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.02em;
-  padding: 8px 14px;
+  padding: 6px 10px;
   border-radius: $radius-pill;
   cursor: pointer;
-  opacity: 0.9;
-  text-decoration: none;
   white-space: nowrap;
+  opacity: 0.85;
+  text-decoration: none;
   transition: color 0.15s ease, opacity 0.15s ease, text-shadow 0.15s ease;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 
   &:hover,
   &:focus-visible {
     opacity: 1;
     outline: none;
-    text-shadow: 0 0 8px rgba(0, 124, 0, 0.8);
+    text-shadow: 0 0 6px rgba(0, 124, 0, 0.7);
   }
 
   &.is-active {
-    color: #fff;
     opacity: 1;
-    text-shadow: 0 0 8px rgba(0, 124, 0, 0.8);
+    text-shadow: 0 0 6px rgba(0, 124, 0, 0.7);
   }
 }
 
-/* ===== LOGIN BTN ===== */
+/* ===== RIGHT: actions ===== */
+.pillnav__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* zielony przycisk jak w templacie */
 .pillnav__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 40px;
-  min-width: 40px;
-  padding: 0 14px;
-  color: $clr-text;
-  text-decoration: none;
-  font-weight: 700;
+  padding: 0 20px;
+  min-width: 120px;
+
   border-radius: $radius-pill;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  border: none;
+  background: linear-gradient(180deg, lighten($clr-accent, 6%) 0%, $clr-accent 100%);
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+
+  box-shadow: 0 10px 24px rgba(0, 124, 0, 0.38);
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.2s ease;
+
+  svg {
+    color: #000;
+  }
 
   &:hover {
     transform: translateY(-1px);
     filter: brightness(1.05);
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 16px rgba(0, 124, 0, 0.4);
+    box-shadow: 0 14px 30px rgba(0, 124, 0, 0.45);
   }
 
-  svg {
-    color: $clr-accent-solid;
+  &:active {
+    transform: translateY(0);
   }
 }
 
-/* ===== MOBILE ===== */
-:root.is-nav-open {
-  overflow: hidden;
+/* LangSwitch – niech wygląda subtelnie */
+.pillnav__lang {
+  display: inline-flex;
 }
 
-.pillnav__hamburger {
-  display: none;
+/* zakładam, że masz klasy .langswitch z osobnego pliku – jeśli nie:
+   możesz dodać tutaj prostą wersję: */
+.langswitch {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.langswitch__btn {
+  border: 0;
+  background: transparent;
+  color: $clr-fg-dim;
+  padding: 4px 8px;
+  border-radius: $radius-pill;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &.is-active {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/* Hamburger – tylko mobile */
+.pillnav__hamburger {
+  border: 0;
+  border-radius: $radius-card;
+  background: rgba(255, 255, 255, 0.08);
   width: 40px;
   height: 40px;
-  border-radius: $radius-card;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.07);
+  display: none; /* desktop */
+  align-items: center;
+  justify-content: center;
   color: $clr-text;
-  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 0 16px rgba(0, 124, 0, 0.4);
-  }
+  cursor: pointer;
 }
 
-/* ===== DRAWER ===== */
+/* ===== Drawer / Backdrop (jak miałeś) ===== */
 .pillnav__backdrop {
   position: fixed;
   inset: 0;
@@ -246,7 +229,7 @@ $shadow-card-hover: 0 16px 32px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 124, 0, 0.
   transform: translateY(-100%);
   transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
   background: radial-gradient(circle at 20% 20%, rgba(20, 21, 23, 1) 0%, rgba(10, 11, 12, 1) 70%);
-  border-bottom: 1px solid $clr-border-chip;
+  border-bottom: 1px solid rgba(0, 124, 0, 0.45);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8), 0 0 24px rgba(0, 124, 0, 0.25);
   z-index: 2001;
   padding: calc(10px + env(safe-area-inset-top)) 14px 18px;
@@ -257,117 +240,24 @@ $shadow-card-hover: 0 16px 32px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 124, 0, 0.
   }
 }
 
-.pillnav__drawer-link {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 12px;
-  border-radius: $radius-card;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: $clr-text;
-  font-weight: 700;
-  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.07);
-    transform: translateY(-1px);
-    box-shadow: 0 0 16px rgba(0, 124, 0, 0.4);
-  }
-
-  &.is-active {
-    background: $clr-accent-solid;
-    color: #000;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 124, 0, 0.7);
-  }
-}
-
-/* ===== LANG SWITCH ===== */
-.langswitch {
-  display: inline-flex;
-  gap: 6px;
-  padding: 4px;
-  border-radius: $radius-pill;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: 0 0 16px rgba(0, 124, 0, 0.4);
-}
-
-.langswitch__btn {
-  min-width: 32px;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: $radius-pill;
-  background: transparent;
-  color: $clr-text;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-1px);
-    box-shadow: 0 0 12px rgba(0, 124, 0, 0.5);
-  }
-
-  &.is-active {
-    background: $clr-accent-solid;
-    color: #000;
-    box-shadow: 0 0 24px rgba(0, 124, 0, 0.7);
-  }
-}
+/* resztę styli drawer-link / drawer-lang możesz zostawić jak było */
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 760px) {
-  .pillnav {
-    width: min(96vw, 720px);
-    height: 52px;
-    padding: 6px;
-    gap: 8px;
-    top: calc(10px + env(safe-area-inset-top));
-  }
-
-  .pillnav__logo {
-    width: 36px;
-    height: 36px;
-
-    img {
-      width: 22px;
-      height: 22px;
-    }
+@media (max-width: 900px) {
+  .pillnav__bar {
+    padding: 0 16px;
   }
 
   .pillnav__links {
-    display: none;
+    display: none; /* chowamy menu */
   }
 
-  .pillnav__btn {
-    display: none;
+  .pillnav__btn,
+  .pillnav__lang {
+    display: none; /* chowamy login + język w pasku */
   }
 
   .pillnav__hamburger {
-    display: inline-flex;
-    order: 99;
-    margin-left: auto;
-  }
-}
-
-@media (min-width: 761px) {
-  .pillnav__lang {
-    display: inline-flex;
-    margin-left: 6px;
-  }
-}
-
-@media (max-width: 760px) {
-  .pillnav__lang {
-    display: none;
-  }
-}
-
-@media (min-width: 1280px) {
-  .pillnav {
-    width: min(92vw, 790px);
+    display: inline-flex; /* pokaż burgera */
   }
 }
