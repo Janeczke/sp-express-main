@@ -45,26 +45,21 @@ $accent: #007c00;
   .hero__planet {
     position: absolute;
     left: 50%;
-    bottom: -20vh; // było niżej → teraz planeta trochę wyżej
+    bottom: -20vh; // jak chcesz wyżej/niżej – tym się bawisz
     transform: translateX(-50%);
 
-    /* na szerokość całego ekranu (nawet lekko poza, żeby nigdzie nie brakowało) */
     width: 120vw;
     max-width: none;
-
     aspect-ratio: 3 / 1;
     border-radius: 50% 50% 0 0;
     overflow: hidden;
 
-    /* samo zdjęcie, bez dodatkowego cienia */
-    background-image: url('/planet.jpg');
+    background-image: url('/planeta3.png');
     background-repeat: no-repeat;
-    background-position: center 15%; // możesz potem pobawić się 10–20%
-    background-size: 100% 90%; // trochę powiększone, żeby horyzont był ładnie zaokrąglony
+    background-position: center 18%; // możesz potem zmieniać 15–25%
+    background-size: 115% 95%; // trochę większa niż ekran
 
-    /* delikatne zmiękczenie krawędzi, ale ZERO box-shadow */
-    filter: blur(0.6px);
-
+    filter: blur(0.6px); // miękkie krawędzie
     pointer-events: none;
     z-index: 1;
   }
