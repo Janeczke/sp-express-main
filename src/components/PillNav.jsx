@@ -60,9 +60,10 @@ export default function PillNav() {
 
   return (
     <>
+      {/* GÓRNY PASEK */}
       <nav className="pillnav" role="navigation" aria-label="Główna nawigacja">
         <div className="pillnav__bar">
-          {/* LEWO: logo */}
+          {/* LEWO: logo (pozycjonowane absolutnie w SCSS) */}
           <button
             className="pillnav__logo"
             onClick={() => smoothScrollTo('hero')}
@@ -71,7 +72,7 @@ export default function PillNav() {
             <img src="/navbar/SPX_RGBW.png" alt="SPX" />
           </button>
 
-          {/* ŚRODEK: + MENU / × MENU */}
+          {/* ŚRODEK: + MENU */}
           <button
             type="button"
             className="pillnav__menu-toggle"
@@ -83,25 +84,17 @@ export default function PillNav() {
             <span className="pillnav__menu-sign">+</span>
             <span className="pillnav__menu-label">MENU</span>
           </button>
-
-          {/* PRAWO: Zaloguj */}
-          <div className="pillnav__right">
-            <a className="pillnav__login-btn" href="https://sp.express/site/login">
-              <PersonIcon fontSize="small" />
-              <span>{t('nav.login') || 'Log in'}</span>
-            </a>
-          </div>
         </div>
       </nav>
 
-      {/* Backdrop */}
+      {/* BACKDROP */}
       <div
         className={`pillnav__backdrop ${open ? 'is-open' : ''}`}
         onClick={() => setOpen(false)}
         aria-hidden={!open}
       />
 
-      {/* Panel menu */}
+      {/* PANEL MENU (glass card) */}
       <aside
         id="main-menu-panel"
         className={`pillnav__panel ${open ? 'is-open' : ''}`}
@@ -110,6 +103,7 @@ export default function PillNav() {
         aria-label="Menu nawigacji"
       >
         <div className="pillnav__panel-inner">
+          {/* HEADER PANELU */}
           <header className="pillnav__panel-head">
             <img src="/navbar/SPX_RGBW.png" alt="SPX" className="pillnav__panel-logo" />
             <button
@@ -122,6 +116,7 @@ export default function PillNav() {
             </button>
           </header>
 
+          {/* LINKI */}
           <nav className="pillnav__panel-links">
             {LINKS.map((link, idx) => (
               <button
@@ -135,19 +130,25 @@ export default function PillNav() {
             ))}
           </nav>
 
+          {/* FOOTER: język + login */}
           <footer className="pillnav__panel-footer">
             <div className="pillnav__panel-footer-col">
-              <span className="pillnav__panel-caption">Język</span>
+              <span className="pillnav__panel-caption">{t('nav.language') || 'Język'}</span>
               <LangSwitch />
             </div>
 
-            {/* Możesz tu kiedyś dorzucić mail/telefon jak w Effica */}
-            {/* <div className="pillnav__panel-footer-col">
-              <span className="pillnav__panel-caption">Kontakt</span>
-              <a href="mailto:hello@spx.com" className="pillnav__panel-email">
-                hello@spx.com
-              </a>
-            </div> */}
+            <div className="pillnav__panel-footer-col">
+              <button
+                type="button"
+                className="pillnav__panel-login"
+                onClick={() =>
+                  window.open('https://sp.express/site/login', '_blank', 'noopener,noreferrer')
+                }
+              >
+                <PersonIcon fontSize="small" />
+                <span>{t('nav.login') || 'Zaloguj się'}</span>
+              </button>
+            </div>
           </footer>
         </div>
       </aside>

@@ -4,32 +4,39 @@ $clr-dim: rgba(245, 245, 245, 0.65);
 $clr-accent: #007c00;
 $radius-pill: 9999px;
 
-/* root */
+/* ===== ROOT BAR ===== */
 .pillnav {
   position: fixed;
   inset-inline: 0;
   top: 0;
   z-index: 2000;
   height: 64px;
-  pointer-events: none; // bar przepuszcza scroll poza sobą
+  pointer-events: none; // bar nie blokuje scrolla poza sobą
 }
 
 .pillnav__bar {
+  position: relative;
   pointer-events: auto;
+
   height: 64px;
   padding-inline: 32px;
+
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center; // ŚRODEK jest naprawdę na środku
 
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(5px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(2px) saturate(130%);
+  -webkit-backdrop-filter: blur(2px) saturate(130%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 
-/* LEFT: logo */
+/* LEFT: logo – pozycjonujemy absolutnie, żeby nie psuło centrowania */
 .pillnav__logo {
+  position: absolute;
+  left: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+
   border: 0;
   padding: 0;
   background: none;
@@ -90,43 +97,6 @@ $radius-pill: 9999px;
   transform: scaleX(1);
 }
 
-/* RIGHT: login button */
-.pillnav__right {
-  display: flex;
-  align-items: center;
-}
-
-.pillnav__login-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  border-radius: $radius-pill;
-  border: 0;
-  background: linear-gradient(180deg, lighten($clr-accent, 6%) 0%, $clr-accent 100%);
-  color: #000;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 10px 24px rgba(0, 124, 0, 0.45);
-  cursor: pointer;
-  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.2s ease;
-
-  svg {
-    font-size: 18px;
-  }
-
-  &:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
-    box-shadow: 0 14px 30px rgba(0, 124, 0, 0.55);
-  }
-
-  &:active {
-    transform: translateY(0);
-  }
-}
-
 /* ===== BACKDROP ===== */
 .pillnav__backdrop {
   position: fixed;
@@ -144,7 +114,7 @@ $radius-pill: 9999px;
   }
 }
 
-/* ===== PANEL (menu) ===== */
+/* ===== PANEL (GLASS CARD) ===== */
 .pillnav__panel {
   position: fixed;
   inset: 0;
@@ -170,13 +140,10 @@ $radius-pill: 9999px;
   padding: 32px 32px 26px;
   border-radius: 20px;
 
-  /* --- GLASS EFFECT JAK NA IPHONE --- */
-  background: rgba(0, 0, 0, 0.35); // pół przezroczyste
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-
-  /* subtelny gradient jak w iOS */
-  background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.25));
+  // glass jak w iOS
+  backdrop-filter: blur(2px) saturate(180%);
+  -webkit-backdrop-filter: blur(2px) saturate(180%);
+  background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.3));
 
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
@@ -184,6 +151,7 @@ $radius-pill: 9999px;
   display: flex;
   flex-direction: column;
   gap: 24px;
+  color: $clr-text;
 }
 
 /* header */
@@ -242,7 +210,7 @@ $radius-pill: 9999px;
   }
 }
 
-/* footer */
+/* footer (lang + login) */
 .pillnav__panel-footer {
   margin-top: 8px;
   padding-top: 18px;
@@ -267,6 +235,34 @@ $radius-pill: 9999px;
   letter-spacing: 0.16em;
   font-weight: 600;
   font-size: 10px;
+}
+
+/* zielony login w panelu */
+.pillnav__panel-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px;
+  border-radius: $radius-pill;
+  border: 0;
+  background-color: $clr-accent;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0, 124, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 14px 30px rgba(0, 124, 0, 0.55);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
 }
 
 /* ===== RESPONSIVE ===== */
