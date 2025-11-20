@@ -63,7 +63,7 @@ export default function PillNav() {
       {/* GÓRNY PASEK */}
       <nav className="pillnav" role="navigation" aria-label="Główna nawigacja">
         <div className="pillnav__bar">
-          {/* LEWO: logo (pozycjonowane absolutnie w SCSS) */}
+          {/* LEWO: logo */}
           <button
             className="pillnav__logo"
             onClick={() => smoothScrollTo('hero')}
@@ -72,10 +72,10 @@ export default function PillNav() {
             <img src="/navbar/SPX_RGBW.png" alt="SPX" />
           </button>
 
-          {/* ŚRODEK: + MENU */}
+          {/* ŚRODEK: + MENU (z microinteractions) */}
           <button
             type="button"
-            className="pillnav__menu-toggle"
+            className={`pillnav__menu-toggle ${open ? 'is-open' : ''}`}
             onClick={() => setOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={open}
@@ -116,7 +116,7 @@ export default function PillNav() {
             </button>
           </header>
 
-          {/* LINKI */}
+          {/* LINKI – z animacją wejścia (stagger) */}
           <nav className="pillnav__panel-links">
             {LINKS.map((link, idx) => (
               <button
@@ -124,6 +124,8 @@ export default function PillNav() {
                 ref={idx === 0 ? firstLinkRef : null}
                 className="pillnav__panel-link"
                 onClick={() => handleNavClick(link.id)}
+                // index przekazywany jako CSS custom property do opóźnienia animacji
+                style={{ '--delay-index': idx }}
               >
                 {link.label}
               </button>
@@ -133,21 +135,20 @@ export default function PillNav() {
           {/* FOOTER: język + login */}
           <footer className="pillnav__panel-footer">
             <div className="pillnav__panel-footer-col">
-              <span className="pillnav__panel-caption">{t('nav.language') || 'Język'}</span>
+              <span className="pillnav__panel-caption">{t('Język') || 'Język'}</span>
               <LangSwitch />
             </div>
 
-            <div className="pillnav__panel-footer-col">
-              <button
-                type="button"
+            <div className="pillnav__panel-footer-col pillnav__panel-login-col">
+              <a
                 className="pillnav__panel-login"
-                onClick={() =>
-                  window.open('https://sp.express/site/login', '_blank', 'noopener,noreferrer')
-                }
+                href="https://sp.express/site/login"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <PersonIcon fontSize="small" />
                 <span>{t('nav.login') || 'Zaloguj się'}</span>
-              </button>
+              </a>
             </div>
           </footer>
         </div>

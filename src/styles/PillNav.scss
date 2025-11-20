@@ -23,14 +23,9 @@ $radius-pill: 9999px;
 
   display: flex;
   align-items: center;
-  justify-content: center; // ŚRODEK jest naprawdę na środku
-
-  backdrop-filter: blur(2px) saturate(130%);
-  -webkit-backdrop-filter: blur(2px) saturate(130%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  justify-content: center;
 }
 
-/* LEFT: logo – pozycjonujemy absolutnie, żeby nie psuło centrowania */
 .pillnav__logo {
   position: absolute;
   left: 32px;
@@ -51,7 +46,7 @@ $radius-pill: 9999px;
   }
 }
 
-/* CENTER: + MENU */
+/* ŚRODEK: + MENU */
 .pillnav__menu-toggle {
   border: 0;
   background: none;
@@ -64,20 +59,31 @@ $radius-pill: 9999px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  white-space: nowrap;
 
-  &:hover {
-    opacity: 0.9;
+  opacity: 0.9;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    transform: translateY(-1px);
+    outline: none;
   }
 }
 
 .pillnav__menu-sign {
   font-size: 16px;
   line-height: 1;
+  // margin-top: 2px;
+  display: inline-block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .pillnav__menu-label {
   position: relative;
   padding-block: 4px;
+  transition: letter-spacing 0.2s ease, opacity 0.2s ease;
 
   &::after {
     content: '';
@@ -91,6 +97,20 @@ $radius-pill: 9999px;
     background: rgba(255, 255, 255, 0.6);
     transition: transform 0.2s ease;
   }
+}
+
+.pillnav__menu-toggle:hover .pillnav__menu-label::after {
+  transform: scaleX(1);
+}
+
+/* STAN OTWARTY: + lekko się obraca, label jest odrobinę luźniejsza */
+.pillnav__menu-toggle.is-open .pillnav__menu-sign {
+  transform: rotate(45deg); // „plus” zamienia się w krzyżyk w stylu ×
+}
+
+.pillnav__menu-toggle.is-open .pillnav__menu-label {
+  letter-spacing: 0.28em;
+  opacity: 0.9;
 }
 
 .pillnav__menu-toggle:hover .pillnav__menu-label::after {
@@ -196,18 +216,31 @@ $radius-pill: 9999px;
   background: none;
   padding: 6px 0;
   text-align: left;
+
   font-size: 18px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: $clr-text;
   cursor: pointer;
-  transition: color 0.15s ease, transform 0.12s ease;
+
+  /* START: lekko niżej i niewidoczne */
+  opacity: 0;
+  transform: translateY(6px);
+
+  transition: opacity 0.25s ease, transform 0.25s ease, color 0.15s ease;
 
   &:hover {
     color: #ffffff;
-    transform: translateX(4px);
+    transform: translateY(0); // żeby hover nie dokładał dalszego przesunięcia
   }
+}
+
+/* Kiedy panel otwarty – odpalamy wejście, z opóźnieniem per index */
+.pillnav__panel.is-open .pillnav__panel-link {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--delay-index, 0) * 300ms);
 }
 
 /* footer (lang + login) */
@@ -242,7 +275,8 @@ $radius-pill: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 22px;
+  padding: 9px 22px;
+  margin-top: 30px;
   border-radius: $radius-pill;
   border: 0;
   background-color: $clr-accent;
