@@ -1,35 +1,51 @@
 .showcase {
+  background: #050608;
+  padding: 0px 0px 80px;
+  scroll-margin-top: 80px;
+  margin-top: -80px;
+}
+
+.showcase__grid {
+  max-width: 1800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.showcase__item {
   position: relative;
-  /* kluczowe: karty „wchodzą” na hero */
-  margin-top: -80px; // pobaw się wartościami: -160, -200
-  padding: 0 0 80px; // dół sekcji, żeby niżej był oddech
-  z-index: 20;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #000;
+}
 
-  background: black; // albo ten sam kolor, co pod hero, żeby nie było „schodka”
+.showcase__video,
+.showcase__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
+/* domyślnie zdjęcie ukrywamy – włączymy tylko na mobile */
+.showcase__image {
+  display: none;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
   .showcase__grid {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 40px;
-    padding: 0 24px;
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .showcase__item {
-    width: 55%;
-    height: 420px;
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    overflow: hidden;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  /* prawy box zachowujemy, ale: wideo chowamy, pokazujemy zdjęcie */
+  .showcase__item--secondary .showcase__video--secondary {
+    display: none;
   }
 
-  .showcase__video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .showcase__item--secondary .showcase__image {
     display: block;
   }
 }

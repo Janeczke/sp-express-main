@@ -138,8 +138,18 @@ $accent: #007c00;
   }
 
   @media (max-width: 768px) {
-    padding-top: 90px;
-    padding-bottom: 220px;
+    /* więcej miejsca na dół, żeby planeta się zmieściła */
+    padding-top: 110px;
+    padding-bottom: 360px;
+
+    /* PODNIESIONA PLANETA + trochę większa na telefonie */
+    .hero__planet {
+      bottom: 10vh; // było -20vh → podciągamy mocno do góry
+      width: 200vw; // szerzej niż ekran
+      background-position: center 40%;
+      background-size: 120% auto;
+      filter: blur(0.4px); // minimalnie miększa
+    }
 
     .hero__prompt {
       width: 100%;
