@@ -5,7 +5,7 @@ import './styles/globals.scss';
 
 import Preloader from './components/Preloader';
 import Hero from './components/Hero';
-import About from './components/About';
+// import About from './components/About';
 import Sponsors from './components/Sponsors';
 import Footer from './components/Footer';
 import PillNav from './components/PillNav';
@@ -17,6 +17,8 @@ import LanguagePrompt from './components/LanguagePrompt';
 import ExtraServices from './components/ExtraServices';
 // import TruckField from "./components/TruckField";
 import Showcase from './components/Showcase';
+import AboutSection from './components/AboutSection';
+import ServicesOverview from './components/ServicesOvierview';
 
 function App() {
   const lenisRef = useRef(null);
@@ -58,7 +60,9 @@ function App() {
       <LanguagePrompt />
       <Hero />
       <Showcase />
-      <About />
+      <AboutSection />
+      {/* <ServicesOverview /> */}
+      {/* <About /> */}
       <ExtraServices />
       <Why />
       <Sponsors />

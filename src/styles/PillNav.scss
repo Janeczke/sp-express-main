@@ -46,8 +46,12 @@ $radius-pill: 9999px;
   }
 }
 
-/* ŚRODEK: + MENU */
 .pillnav__menu-toggle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%); // lekko wyżej (desktop idealnie)
+
   border: 0;
   background: none;
   display: inline-flex;
@@ -55,7 +59,7 @@ $radius-pill: 9999px;
   gap: 6px;
   cursor: pointer;
   color: $clr-text;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -67,15 +71,39 @@ $radius-pill: 9999px;
   &:hover,
   &:focus-visible {
     opacity: 1;
-    transform: translateY(-1px);
+    transform: translate(-50%, -56%); // delikatny hover
     outline: none;
+  }
+
+  &.is-open {
+    transform: translate(-50%, -52%) rotate(0.001deg);
+
+    .pillnav__menu-sign {
+      transform: rotate(45deg);
+    }
+  }
+}
+
+/* MOBILE FIX — podnosimy MENU o 3–4px */
+@media (max-width: 768px) {
+  .pillnav__menu-toggle {
+    transform: translate(-50%, -47%); // było -52% → teraz wyżej
+  }
+
+  .pillnav__menu-toggle:hover,
+  .pillnav__menu-toggle:focus-visible {
+    transform: translate(-50%, -50%);
+  }
+
+  .pillnav__menu-toggle.is-open {
+    transform: translate(-50%, -47%);
   }
 }
 
 .pillnav__menu-sign {
   font-size: 16px;
   line-height: 1;
-  // margin-top: 2px;
+  margin-bottom: 1px;
   display: inline-block;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
@@ -308,5 +336,11 @@ $radius-pill: 9999px;
   .pillnav__panel-inner {
     width: min(520px, 100vw - 24px);
     max-height: 88vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .pillnav__menu-sign {
+    margin-bottom: 2px; // było 2px — wygląda idealnie na iPhone
   }
 }
