@@ -18,7 +18,7 @@ import ExtraServices from './components/ExtraServices';
 // import TruckField from "./components/TruckField";
 import Showcase from './components/Showcase';
 import AboutSection from './components/AboutSection';
-import ServicesOverview from './components/ServicesOvierview';
+import ServicesOverview from './components/ServicesOverview';
 
 function App() {
   const lenisRef = useRef(null);
@@ -61,7 +61,6 @@ function App() {
       <Hero />
       <Showcase />
       <AboutSection />
-      {/* <ServicesOverview /> */}
       {/* <About /> */}
       <ExtraServices />
       <Why />

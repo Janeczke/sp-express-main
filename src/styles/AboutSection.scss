@@ -183,3 +183,21 @@ $accent: #007c00;
   background: $accent;
   box-shadow: 0 0 12px rgba(0, 124, 0, 0.9);
 }
+
+.about-section__card-footer {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+
+.about-section__card-footer:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 3px;
+}

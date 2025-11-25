@@ -47,6 +47,12 @@ const PILLARS = [
   },
 ];
 
+// 🔥 FUNKCJA OD KLIKANIA "DOWIEDZ SIĘ WIĘCEJ"
+const handleLearnMore = (targetId) => {
+  const url = `${window.location.origin}/services#${targetId}`;
+  window.open(url, '_blank');
+};
+
 const containerVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: {
@@ -76,7 +82,7 @@ function AboutSection() {
   return (
     <section id="about" className="about-section">
       <div className="about-section__inner">
-        {/* Główny nagłówek / intro */}
+        {/* Intro */}
         <motion.div
           className="about-section__header"
           initial="hidden"
@@ -117,7 +123,7 @@ function AboutSection() {
           </div>
         </motion.div>
 
-        {/* 6 filarów */}
+        {/* Karty */}
         <motion.div
           className="about-section__grid"
           initial="hidden"
@@ -140,10 +146,15 @@ function AboutSection() {
 
               <p className="about-section__card-description">{pillar.description}</p>
 
-              <div className="about-section__card-footer">
+              {/* 🔥 PRZYCISK — działa */}
+              <button
+                type="button"
+                className="about-section__card-footer"
+                onClick={() => handleLearnMore(pillar.id)}
+              >
                 <span className="about-section__card-dot" />
                 <span className="about-section__card-hint">Dowiedz się więcej</span>
-              </div>
+              </button>
             </motion.article>
           ))}
         </motion.div>

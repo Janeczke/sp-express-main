@@ -1,5 +1,4 @@
 // src/components/ServicesOverview.jsx
-import { motion } from 'framer-motion';
 import '../styles/ServicesOverview.scss';
 
 const SECTIONS = [
@@ -10,7 +9,8 @@ const SECTIONS = [
     title: 'Kim jesteśmy jako SPX Logistics',
     description:
       'Jesteśmy komplementarnym operatorem logistycznym dla nadawców masowych i e-commerce. Łączymy różne kanały doręczeń w jedną, przewidywalną infrastrukturę dopasowaną do Twoich wolumenów.',
-    image: '/services/about-core.jpg',
+    imageSrc: '/assets/services/about-core.jpg',
+    imageAlt: 'Kim jesteśmy jako SPX Logistics',
   },
   {
     id: 'postal',
@@ -18,8 +18,9 @@ const SECTIONS = [
     label: 'Przesyłki pocztowe',
     title: 'Duże wolumeny listów i przesyłek ekonomicznych',
     description:
-      'Obsługujemy kampanie pocztowe, przesyłki ekonomiczne i listy masowe. Kontrolujemy SLA, wolumeny i koszty jednostkowe, tak aby każda wysyłka była policzalna i raportowalna.',
-    image: '/services/postal.jpg',
+      'Obsługujemy kampanie pocztowe, przesyłki ekonomiczne i listy masowe. Kontrolujemy SLA, wolumeny i koszty jednostkowe tak, aby każda wysyłka była policzalna i raportowalna.',
+    imageSrc: '/assets/services/postal.jpg',
+    imageAlt: 'Duże wolumeny listów i przesyłek ekonomicznych',
   },
   {
     id: 'courier',
@@ -27,63 +28,56 @@ const SECTIONS = [
     label: 'Przesyłki kurierskie',
     title: 'Express delivery dla e-commerce i B2B',
     description:
-      'Integrujemy wielu przewoźników kurierskich w jednym środowisku. System automatycznie dobiera najlepszą usługę pod kraj, wagę i czas doręczenia, a Ty widzisz wszystko w jednym panelu.',
-    image: '/services/courier.jpg',
+      'Integrujemy wielu przewoźników kurierskich w jednym środowisku. System automatycznie dobiera najlepszą usługę pod kraj, wagę, czas doręczenia i Twoje wymagania serwisowe.',
+    imageSrc: '/assets/services/courier.jpg',
+    imageAlt: 'Express delivery dla e-commerce i B2B',
   },
   {
     id: 'network',
     order: '04',
     label: 'Our Network',
-    title: 'Europejska sieć operatorów i hubów',
+    title: 'Sieć operatorów i magazynów',
     description:
-      'Budujemy sieć magazynów, sortowni i operatorów w Europie. Dzięki temu możesz skalować sprzedaż cross-border bez konieczności budowania własnej infrastruktury logistycznej.',
-    image: '/services/network.jpg',
+      'Budujemy sieć lokalnych dostawców i centrów logistycznych w Europie. Dzięki temu możesz łączyć różne rynki w ramach jednej, spójnej infrastruktury raportowej i rozliczeniowej.',
+    imageSrc: '/assets/services/network.jpg',
+    imageAlt: 'Sieć operatorów i magazynów',
   },
   {
     id: 'addons',
     order: '05',
     label: 'Usługi dodatkowe',
-    title: 'Fulfillment, zwroty, raportowanie',
+    title: 'Fulfillment, zwroty, raporty',
     description:
-      'Ogarniamy to, co dzieje się z przesyłką przed i po doręczeniu: fulfillment, pakowanie, etykietowanie, obsługę zwrotów oraz szczegółowe raporty dopasowane do Twoich KPI.',
-    image: '/services/addons.jpg',
+      'Przygotowanie przesyłek, etykietowanie, integracje, obsługa zwrotów, raportowanie – wszystko, co dzieje się z paczką zanim i po tym, jak ją wyślemy.',
+    imageSrc: '/assets/services/addons.jpg',
+    imageAlt: 'Usługi dodatkowe w SPX',
   },
   {
     id: 'contact',
     order: '06',
     label: 'Kontakt',
-    title: 'Konfiguracje dopasowane do projektu',
+    title: 'Konfiguracja pod Twój projekt',
     description:
-      'Potrzebujesz setupu pod konkretny kraj, branżę lub wolumen? Skontaktuj się z nami – zespół SPX przygotuje konfigurację usług i operatorów dopasowaną do Twojego case’u.',
-    image: '/services/contact.jpg',
+      'Masz konkretny wolumen, kraj lub model biznesowy? Przygotujemy konfigurację serwisów, SLA i raportów pod Twoje wymagania – tak, żeby można to było skalować.',
+    imageSrc: '/assets/services/contact.jpg',
+    imageAlt: 'Kontakt z zespołem SPX',
   },
 ];
 
-const rowVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.05 + i * 0.08,
-      duration: 0.45,
-      ease: 'easeOut',
-    },
-  }),
-};
-
-function ServicesOverview() {
+export default function ServicesOverview() {
   return (
     <main className="services-page">
-      <header className="services-page__hero">
+      {/* HERO */}
+      <section className="services-page__hero">
         <p className="services-page__eyebrow">Usługi SPX</p>
         <h1 className="services-page__title">Co dokładnie dla Ciebie robimy.</h1>
         <p className="services-page__lead">
           Poniżej znajdziesz rozwinięcie kluczowych obszarów z sekcji „O nas” – od przesyłek
           pocztowych, przez kurierskie, po naszą sieć i usługi dodatkowe.
         </p>
-      </header>
+      </section>
 
+      {/* TIMELINE */}
       <section className="services-page__timeline">
         <div className="services-page__rail" />
 
@@ -91,23 +85,18 @@ function ServicesOverview() {
           const isLeft = index % 2 === 0;
 
           return (
-            <motion.article
+            <article
               key={section.id}
+              id={section.id} // ważne: kotwica dla /services#id
               className={`services-page__row services-page__row--${isLeft ? 'left' : 'right'}`}
-              id={section.id}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.4 }}
-              custom={index}
-              variants={rowVariants}
             >
-              {/* Kolumna z numerem + linią */}
+              {/* Marker z numerkiem */}
               <div className="services-page__marker">
                 <span className="services-page__order">{section.order}</span>
                 <span className="services-page__mini-line" />
               </div>
 
-              {/* Karta z treścią + obrazkiem */}
+              {/* Karta */}
               <div className="services-page__content">
                 <div className="services-page__text">
                   <p className="services-page__label">{section.label}</p>
@@ -117,16 +106,19 @@ function ServicesOverview() {
 
                 <div className="services-page__media">
                   <div className="services-page__image-frame">
-                    <img src={section.image} alt={section.title} className="services-page__image" />
+                    <img
+                      className="services-page__image"
+                      src={section.imageSrc}
+                      alt={section.imageAlt}
+                      loading="lazy"
+                    />
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </section>
     </main>
   );
 }
-
-export default ServicesOverview;
