@@ -1,48 +1,94 @@
+// src/styles/Sponsors.scss
+$accent: #007c00;
+
 .sponsors {
-  min-height: 30vh;
-  background: white;
+  padding: clamp(3rem, 6vw, 4rem) 4vw;
+  background: black;
+  display: flex;
+  justify-content: center;
+
+  @media (min-width: 1440px) {
+    padding-inline: 8vw;
+  }
+}
+
+.sponsors__inner {
+  width: 100%;
+  max-width: 1120px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  padding: 4rem 2rem;
-  overflow: hidden;
+  gap: 2.5rem;
+}
+
+/* nagłówek nad paskiem */
+.sponsors__heading {
   text-align: center;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 500;
+  color: #ffffff;
+}
 
-  .sponsors__title {
-    font-weight: 400;
-    color: black;
-    position: relative;
-    line-height: 1;
-    margin-bottom: 2rem;
-    margin-bottom: 5rem;
+/* PASEK Z LOGO */
+
+.sponsors__loop {
+  position: relative;
+  width: 100%;
+  border-radius: 999px;
+  padding: 1.3rem 2rem;
+  background: radial-gradient(circle at top left, rgba(0, 124, 0, 0.18), transparent 60%),
+    rgba(5, 7, 16, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+/* przyciemnione brzegi jak w witterze */
+.sponsors__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  pointer-events: none;
+  z-index: 2;
+
+  &--left {
+    left: 0;
+    background: linear-gradient(90deg, rgba(5, 7, 16, 1), transparent);
   }
 
-  &__title {
-    font-size: 1.5rem;
-    margin-bottom: 2rem;
-    color: white;
+  &--right {
+    right: 0;
+    background: linear-gradient(270deg, rgba(5, 7, 16, 1), transparent);
+  }
+}
+
+/* LOGO – bez invert, tylko delikatne przygaszenie */
+.sponsors__loop img {
+  height: 56px;
+  object-fit: contain;
+  opacity: 0.7;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.sponsors__loop a:hover img,
+.sponsors__loop img:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .sponsors {
+    padding-inline: 1.5rem;
   }
 
-  &__loop {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    white-space: nowrap;
-    margin-top: 80px;
+  .sponsors__loop {
+    padding-inline: 1.4rem;
   }
 
-  &__track {
-    display: flex;
-    gap: 3rem;
-  }
-
-  &__logo {
-    flex: 0 0 auto;
-    img {
-      height: 80px;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-    }
+  .sponsors__loop img {
+    height: 44px;
   }
 }

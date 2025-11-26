@@ -1,0 +1,146 @@
+// src/styles/FaqSection.scss
+$accent: #007c00;
+
+.faq {
+  padding: clamp(4rem, 7vw, 5.5rem) 4vw clamp(5rem, 8vw, 6rem);
+  display: flex;
+  justify-content: center;
+  background-color: black;
+
+  @media (min-width: 1440px) {
+    padding-inline: 8vw;
+  }
+
+  &__inner {
+    width: 100%;
+    max-width: 900px;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: clamp(2rem, 3vw, 2.6rem);
+  }
+
+  &__eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(179, 235, 197, 0.9);
+    margin-bottom: 0.6rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(2rem, 3vw, 2.4rem);
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  &__card {
+    border-radius: 1.6rem;
+    padding: 0.4rem;
+    background: radial-gradient(circle at top left, rgba(0, 124, 0, 0.2), transparent 55%),
+      rgba(8, 10, 26, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+  }
+
+  &__item + &__item {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  &__question {
+    width: 100%;
+    padding: 1.1rem 1.4rem;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    text-align: left;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+  }
+
+  &__question-text {
+    font-size: 0.97rem;
+    color: #f4f6ff;
+  }
+
+  /* --- animowane rozwijanie --- */
+
+  &__answer-wrapper {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: max-height 0.32s ease, opacity 0.25s ease, transform 0.32s ease;
+  }
+
+  &__item--active &__answer-wrapper {
+    max-height: 260px; // wystarczająco dla naszego tekstu
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &__answer {
+    padding: 0 1.4rem 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: rgba(215, 225, 255, 0.9);
+  }
+
+  /* ikona plus/minus */
+
+  &__icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background: #f4f6ff;
+      border-radius: 999px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    &::before {
+      width: 10px;
+      height: 2px;
+    }
+
+    &::after {
+      width: 2px;
+      height: 10px;
+    }
+  }
+
+  &__icon--open {
+    background: rgba(0, 124, 0, 0.2);
+    border-color: rgba(0, 124, 0, 0.8);
+    transform: rotate(90deg);
+
+    &::after {
+      opacity: 0;
+      transform: scaleY(0); // zostaje tylko pozioma kreseczka (minus)
+    }
+  }
+
+  &__item--active {
+    background: radial-gradient(circle at top left, rgba(0, 124, 0, 0.12), transparent 70%);
+  }
+}

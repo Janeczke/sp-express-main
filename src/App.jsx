@@ -19,6 +19,7 @@ import LanguagePrompt from './components/LanguagePrompt';
 import Showcase from './components/Showcase';
 import AboutSection from './components/AboutSection';
 import ServicesOverview from './components/ServicesOverview';
+import FaqSection from './components/FaqSection';
 
 function App() {
   const lenisRef = useRef(null);
@@ -63,8 +64,9 @@ function App() {
       <AboutSection />
       {/* <About /> */}
       {/* <ExtraServices /> */}
-      <Why />
       <Sponsors />
+      <Why />
+      <FaqSection />
       <ScrollStack />
       <Contact />
       <Footer />
