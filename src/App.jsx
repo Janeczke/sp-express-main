@@ -14,7 +14,7 @@ import BackToTop from './components/BackToTop';
 import Why from './components/Why';
 import Contact from './components/Contact';
 import LanguagePrompt from './components/LanguagePrompt';
-import ExtraServices from './components/ExtraServices';
+// import ExtraServices from './components/ExtraServices';
 // import TruckField from "./components/TruckField";
 import Showcase from './components/Showcase';
 import AboutSection from './components/AboutSection';
@@ -62,7 +62,7 @@ function App() {
       <Showcase />
       <AboutSection />
       {/* <About /> */}
-      <ExtraServices />
+      {/* <ExtraServices /> */}
       <Why />
       <Sponsors />
       <ScrollStack />

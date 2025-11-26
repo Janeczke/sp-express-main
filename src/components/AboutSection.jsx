@@ -47,10 +47,10 @@ const PILLARS = [
   },
 ];
 
-// 🔥 FUNKCJA OD KLIKANIA "DOWIEDZ SIĘ WIĘCEJ"
+// 🔥 funkcja kliknięcia
+// 🔥 OTWIERA W TEJ SAMEJ KARCIE
 const handleLearnMore = (targetId) => {
-  const url = `${window.location.origin}/services#${targetId}`;
-  window.open(url, '_blank');
+  window.location.href = `/services#${targetId}`;
 };
 
 const containerVariants = {
@@ -146,7 +146,6 @@ function AboutSection() {
 
               <p className="about-section__card-description">{pillar.description}</p>
 
-              {/* 🔥 PRZYCISK — działa */}
               <button
                 type="button"
                 className="about-section__card-footer"

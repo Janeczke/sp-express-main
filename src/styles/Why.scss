@@ -1,189 +1,203 @@
-.why {
-  background: #fff;
-  color: #111;
-  padding: clamp(48px, 8vw, 96px) 0;
+// src/styles/SenderProblems.scss
+$accent: #007c00;
 
-  /* globalny rozmiar znaczników (ikona lub kropka) */
-  --icon-size: clamp(40px, 4.8vw, 56px);
+.sender-problems {
+  padding: clamp(4rem, 7vw, 5.5rem) 4vw;
+  background: black;
+  display: flex;
+  justify-content: center;
 
-  &__container {
-    width: 90%;
-    margin: 0 auto;
-  }
-
-  &__title {
-    font-size: clamp(2.1rem, 5.5vw, 3.8rem);
-    font-weight: 700;
-    line-height: 1;
-    margin: 0 0 1rem;
-    position: relative;
-    padding-left: 20px;
-
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: #007c00;
-      border-radius: 2px;
-    }
-  }
-
-  &__lead {
-    margin: 0 0 2.5rem;
-    max-width: 80ch;
-    opacity: .9;
-    line-height: 1.6;
-    font-size: clamp(1rem, 1.6vw, 1.125rem);
-  }
-
-  /* ===== HORYZONTALNE KROKI ===== */
-  &__steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    gap: clamp(16px, 2vw, 24px);
-    position: relative;
-
-    /* ANIMOWANY PASEK POD IKONAMI */
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0; right: 0;
-      top: calc(var(--icon-size) / 2 - 1.5px); /* linia na środku ikony */
-      height: 3px;
-      border-radius: 999px;
-      background: #007c00;
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 3.5s ease;
-      z-index: 0;
-    }
-  }
-
-  /* Gdy sekcja jest w widoku – rysuj pasek */
-  &.is-visible .why__steps::before {
-    transform: scaleX(1);
-  }
-
-  &__step {
-    flex: 1 1 0;
-    min-width: 0;
-    text-align: center;
-    padding: 0 clamp(8px, 1vw, 12px);
-    position: relative;
-  }
-
-  /* === IKONA W KÓŁKU === */
-  &__icon {
-    position: relative;
-    z-index: 1;
-    margin: 0 auto clamp(10px, 1.2vw, 14px);
-    width: var(--icon-size);
-    height: var(--icon-size);
-    border-radius: 999px;
-    background: #007c00;
-    box-shadow: 0 6px 18px rgba(0,124,0,.25);
-    display: grid;
-    place-items: center;
-
-    img {
-      width: 64%;
-      height: 64%;
-      object-fit: contain;
-      display: block;
-      filter: brightness(0) invert(1) ; /* jeśli SVG czarne → zrobi się białe; usuń, jeśli masz już białe */
-    }
-  }
-
-  /* DOT jako fallback */
-  &__dot {
-    position: relative;
-    z-index: 1;
-    margin: 0 auto clamp(10px, 1.2vw, 14px);
-    width: var(--icon-size);
-    height: var(--icon-size);
-    border-radius: 999px;
-    background: #007c00;
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
-    box-shadow: 0 6px 18px rgba(0,124,0,.25);
-  }
-
-  &__step-title {
-    margin: 0 0 .35rem;
-    font-size: clamp(1rem, 1.6vw, 1.125rem);
-    font-weight: 800;
-    line-height: 1.25;
-  }
-
-  &__step-text {
-    margin: 0;
-    font-size: clamp(1rem, 1.6vw, 1.125rem);
-    line-height: 1.6;
-    opacity: .9;
-    max-width: 42ch;
-    margin-inline: auto;
-  }
-
-  /* ===== RWD ===== */
-  @media (max-width: 1000px) {
-    &__steps {
-      flex-wrap: wrap;
-      row-gap: 28px;
-      column-gap: 18px;
-      justify-content: center;
-
-      &::before { display: none; } /* ukryj pasek w 2 rzędach */
-    }
-    &__step { flex: 1 1 calc(50% - 18px); }
-  }
-
-  @media (max-width: 560px) {
-    &__step { flex: 1 1 100%; }
-  }
-
-  /* prefers-reduced-motion */
-  @media (prefers-reduced-motion: reduce) {
-    &__steps::before {
-      transition: none !important;
-      transform: scaleX(1) !important;
-    }
+  @media (min-width: 1440px) {
+    padding-inline: 8vw;
   }
 }
 
-/* Wrapper nagłówka */
-.why__header {
-  max-width: 80ch;  /* niech nie leci na całą szerokość */
+.sender-problems__inner {
+  max-width: 1120px;
+  width: 100%;
+  border-radius: 1.8rem;
+  padding: clamp(2.6rem, 4vw, 3rem);
+  background: radial-gradient(circle at top left, rgba(0, 124, 0, 0.22), transparent 50%),
+    rgba(8, 10, 26, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.9);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 2.8rem);
+  position: relative;
+  overflow: hidden;
+
+  // efekt: gdy najeżdżamy na całą kartę – pigułki ustawiają się w kolumnę
+  &:hover .sender-problems__pill {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-/* Wariant: nagłówek po prawej */
-.why__header--right {
-  margin-left: auto;   /* dociśnij do prawej krawędzi kontenera */
-  margin-right: 0;
-  text-align: right;
+/* LEWA STRONA */
 
-  .why__title {
-    padding-left: 0;      /* wyłącz lewy pasek */
-    padding-right: 20px;  /* dodaj z prawej dla kreski */
-    position: relative;
+.sender-problems__content {
+  display: grid;
+  gap: 1.3rem;
+}
 
-    &::before {
-      content: "";
-      position: absolute;
-      right: 0;           /* kreska po prawej */
-      left: auto;
-      top: 0; bottom: 0;
-      width: 3px;
-      background: #007c00;
-      border-radius: 2px;
-    }
+.sender-problems__eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(179, 235, 197, 0.9);
+}
+
+.sender-problems__title {
+  font-size: clamp(1.8rem, 2.7vw, 2.2rem);
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+
+  span {
+    color: #6bff81;
+  }
+}
+
+.sender-problems__lead {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(214, 226, 255, 0.9);
+}
+
+.sender-problems__lists {
+  display: grid;
+  gap: 1.1rem;
+
+  @media (min-width: 720px) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.sender-problems__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.8rem;
+
+  &--secondary {
+    opacity: 0.9;
+  }
+}
+
+.sender-problems__list-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: rgba(220, 230, 255, 0.9);
+}
+
+.sender-problems__bullet {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-top: 0.35rem;
+  background: radial-gradient(circle, #b8ffce 0%, $accent 55%, rgba(0, 0, 0, 0) 100%);
+  box-shadow: 0 0 14px rgba(0, 124, 0, 0.9);
+
+  &--ghost {
+    background: radial-gradient(circle, rgba(184, 255, 206, 0.7) 0%, $accent 50%, transparent 100%);
+    box-shadow: 0 0 10px rgba(0, 124, 0, 0.7);
+  }
+}
+
+/* PRAWA STRONA – PIGUŁKI */
+
+.sender-problems__pills {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  align-items: stretch;
+
+  @media (max-width: 900px) {
+    margin-top: 0.8rem;
+  }
+}
+
+/* szkło, bez kolorów – neutralne chipsy */
+.sender-problems__pill {
+  border-radius: 999px;
+  padding: 0.6rem 1.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: default;
+
+  /* GLASS */
+  background: rgba(5, 8, 20, 0.35); // prawie przeźroczyste
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), inset 0 0 18px rgba(255, 255, 255, 0.04);
+
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.25s ease,
+    box-shadow 0.25s ease, background 0.25s ease;
+}
+
+/* już NIE potrzebujemy kolorów – wyłączamy je */
+.sender-problems__pill--1,
+.sender-problems__pill--2,
+.sender-problems__pill--3,
+.sender-problems__pill--4,
+.sender-problems__pill--5 {
+  background: rgba(5, 8, 20, 0.35);
+}
+
+/* hover pojedynczej pigułki – delikatnie mocniejsze szkło */
+.sender-problems__pill:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(5, 8, 20, 0.5);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), inset 0 0 22px rgba(255, 255, 255, 0.08);
+}
+
+/* --- efekt rozsypki + układanie się (desktop) --- */
+
+@media (min-width: 1024px) {
+  /* początkowe lekkie „rozsypanie” */
+  .sender-problems__pill:nth-child(1) {
+    transform: translateX(22px) translateY(-4px) rotate(-4deg);
+  }
+  .sender-problems__pill:nth-child(2) {
+    transform: translateX(10px) translateY(4px) rotate(3deg);
+  }
+  .sender-problems__pill:nth-child(3) {
+    transform: translateX(26px) translateY(-6px) rotate(-3deg);
+  }
+  .sender-problems__pill:nth-child(4) {
+    transform: translateX(16px) translateY(5px) rotate(2deg);
+  }
+  .sender-problems__pill:nth-child(5) {
+    transform: translateX(6px) translateY(-3px) rotate(-2deg);
+  }
+
+  /* najechanie na całą kolumnę = układamy w równą listę */
+  .sender-problems__pills:hover .sender-problems__pill {
+    transform: translateX(0) translateY(0) rotate(0);
+  }
+}
+
+/* mobile / tablet – bez rozsypki, czytelnie w kolumnie */
+@media (max-width: 1023px) {
+  .sender-problems__pill {
+    transform: none !important;
   }
 }

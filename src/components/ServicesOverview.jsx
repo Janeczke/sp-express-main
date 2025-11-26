@@ -1,4 +1,6 @@
 // src/components/ServicesOverview.jsx
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import '../styles/ServicesOverview.scss';
 
 const SECTIONS = [
@@ -65,6 +67,31 @@ const SECTIONS = [
 ];
 
 export default function ServicesOverview() {
+  const location = useLocation();
+
+  // auto-scroll po wejściu na /services?scroll=coś
+  useEffect(() => {
+    // 1) parametr ?scroll=...
+    const params = new URLSearchParams(location.search);
+    const scrollTarget = params.get('scroll');
+
+    // 2) opcjonalnie fallback na hash /services#id
+    const hashTarget = !scrollTarget && location.hash ? location.hash.substring(1) : null;
+
+    const targetId = scrollTarget || hashTarget;
+    if (!targetId) return;
+
+    // mały timeout, żeby layout / obrazki się ułożyły
+    const timeout = setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 200);
+
+    return () => clearTimeout(timeout);
+  }, [location]);
+
   return (
     <main className="services-page">
       {/* HERO */}
@@ -87,7 +114,7 @@ export default function ServicesOverview() {
           return (
             <article
               key={section.id}
-              id={section.id} // ważne: kotwica dla /services#id
+              id={section.id}
               className={`services-page__row services-page__row--${isLeft ? 'left' : 'right'}`}
             >
               {/* Marker z numerkiem */}

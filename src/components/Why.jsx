@@ -1,56 +1,74 @@
-import { useEffect, useRef, useMemo } from "react";
-import "../styles/Why.scss";
-import { useTranslation, Trans } from "react-i18next";
+// src/components/SenderProblems.jsx
+import '../styles/Why.scss';
 
-export default function Why() {
-  const { t } = useTranslation();
-  const sectionRef = useRef(null);
+const PROBLEMS = [
+  'Rosnące koszty jednostkowe',
+  'Brak przejrzystości SLA',
+  'Ręczna praca operacyjna',
+  'Rozsypane dane i raporty',
+  'Piki wolumenów w szczytach sezonu',
+];
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => el.classList.toggle("is-visible", entry.isIntersecting),
-      { threshold: 0.35 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+const POINTS = [
+  'Koszt wysyłki zmienia się wraz z wolumenem, sezonowością i dostępnością przewoźników.',
+  'Trudno porównać SLA, czas doręczenia i jakość różnych operatorów w jednym widoku.',
+  'Duża część pracy operacyjnej odbywa się ręcznie – importy plików, etykiety, reklamacje.',
+];
 
-  const stepsRaw = t("why.steps", { returnObjects: true });
-  const steps = Array.isArray(stepsRaw) ? stepsRaw : [];
+const EXTRA_POINTS = [
+  'Dane o statusach, zwrotach i reklamacjach są rozsiane po wielu systemach.',
+  'Brakuje miejsca, w którym można policzyć marżę i efektywność całej logistyki.',
+];
 
-  const icons = useMemo(
-    () => ["/icons/full.svg", "/icons/delivery.svg", "/icons/consumer.svg", "/icons/eco.svg"],
-    []
-  );
-
+function SenderProblems() {
   return (
-    <section className="why why--horizontal" id="spx" ref={sectionRef}>
-      <div className="why__container">
-        <div className="why__header why__header--right">
-          <h1 className="why__title">{t("why.title")}</h1>
-          <p className="why__lead">
-            <Trans i18nKey="why.lead" />
+    <section className="sender-problems">
+      <div className="sender-problems__inner">
+        {/* LEWA STRONA */}
+        <div className="sender-problems__content">
+          <p className="sender-problems__eyebrow">Wyzwania nadawców masowych</p>
+
+          <h2 className="sender-problems__title">
+            Gdzie logistyka <span>zaczyna się sypać</span> przy dużych wolumenach?
+          </h2>
+
+          <p className="sender-problems__lead">
+            Przy tysiącach przesyłek miesięcznie liczy się nie tylko cena za paczkę, ale też
+            przewidywalność, automatyzacja i dostęp do danych w jednym miejscu.
           </p>
+
+          <div className="sender-problems__lists">
+            <ul className="sender-problems__list">
+              {POINTS.map((point) => (
+                <li key={point} className="sender-problems__list-item">
+                  <span className="sender-problems__bullet" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <ul className="sender-problems__list sender-problems__list--secondary">
+              {EXTRA_POINTS.map((point) => (
+                <li key={point} className="sender-problems__list-item">
+                  <span className="sender-problems__bullet sender-problems__bullet--ghost" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <ol className="why__steps" role="list">
-          {steps.map((s, i) => (
-            <li className="why__step" key={`${s.title}-${i}`}>
-              {icons[i] ? (
-                <div className="why__icon" aria-hidden="true">
-                  <img src={icons[i]} alt="" />
-                </div>
-              ) : (
-                <div className="why__dot" aria-hidden="true">{i + 1}</div>
-              )}
-              <h3 className="why__step-title">{s.title}</h3>
-              <p className="why__step-text">{s.text}</p>
-            </li>
+        {/* PRAWA STRONA – KOLOROWE PIGUŁKI */}
+        <div className="sender-problems__pills">
+          {PROBLEMS.map((text, index) => (
+            <div key={text} className={`sender-problems__pill sender-problems__pill--${index + 1}`}>
+              {text}
+            </div>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );
 }
+
+export default SenderProblems;
