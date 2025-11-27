@@ -47,8 +47,7 @@ const PILLARS = [
   },
 ];
 
-// 🔥 funkcja kliknięcia
-// 🔥 OTWIERA W TEJ SAMEJ KARCIE
+// 🔥 otwieramy /services w TEJ SAMEJ karcie
 const handleLearnMore = (targetId) => {
   window.location.href = `/services#${targetId}`;
 };
@@ -81,6 +80,7 @@ const cardsVariants = {
 function AboutSection() {
   return (
     <section id="about" className="about-section">
+      {/* 🔷 cała sekcja jako jedna karta, tak jak CoreServices */}
       <div className="about-section__inner">
         {/* Intro */}
         <motion.div
@@ -91,7 +91,6 @@ function AboutSection() {
           variants={containerVariants}
         >
           <div className="about-section__label-row">
-            <span className="about-section__accent-bar" />
             <span className="about-section__eyebrow">O nas</span>
           </div>
 

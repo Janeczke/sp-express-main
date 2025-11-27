@@ -14,7 +14,6 @@ export default function Showcase() {
             muted
             loop
             playsInline
-            poster="/animation/pic.png"
           />
         </div>
 
@@ -27,7 +26,6 @@ export default function Showcase() {
             muted
             loop
             playsInline
-            poster="/animation/pic.png"
           />
         </div>
       </div>

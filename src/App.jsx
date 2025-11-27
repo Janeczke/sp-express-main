@@ -22,6 +22,7 @@ import ServicesOverview from './components/ServicesOverview';
 import FaqSection from './components/FaqSection';
 import ClientPanel from './components/ClientPanel';
 import KpiStrip from './components/KpiStrip';
+import CoreServices from './components/CoreServices';
 
 function App() {
   const lenisRef = useRef(null);
@@ -63,6 +64,7 @@ function App() {
       <LanguagePrompt />
       <Hero />
       <Showcase />
+      <CoreServices />
       <AboutSection />
       <Sponsors />
       {/* <About /> */}
