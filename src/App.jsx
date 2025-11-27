@@ -9,7 +9,7 @@ import Hero from './components/Hero';
 import Sponsors from './components/Sponsors';
 import Footer from './components/Footer';
 import PillNav from './components/PillNav';
-import ScrollStack from './components/ScrollStack';
+// import ScrollStack from './components/ScrollStack';
 import BackToTop from './components/BackToTop';
 import Why from './components/Why';
 import Contact from './components/Contact';
@@ -20,6 +20,7 @@ import Showcase from './components/Showcase';
 import AboutSection from './components/AboutSection';
 import ServicesOverview from './components/ServicesOverview';
 import FaqSection from './components/FaqSection';
+import ClientPanel from './components/ClientPanel';
 
 function App() {
   const lenisRef = useRef(null);
@@ -62,12 +63,13 @@ function App() {
       <Hero />
       <Showcase />
       <AboutSection />
+      <Sponsors />
       {/* <About /> */}
       {/* <ExtraServices /> */}
-      <Sponsors />
       <Why />
+      <ClientPanel />
       <FaqSection />
-      <ScrollStack />
+      {/* <ScrollStack /> */}
       <Contact />
       <Footer />
       <BackToTop />
