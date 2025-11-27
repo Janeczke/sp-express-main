@@ -1,185 +1,114 @@
-import { useState } from "react";
-import "../styles/Contact.scss";
-import { useTranslation, Trans } from "react-i18next";
+// src/components/ContactSection.jsx
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import '../styles/Contact.scss';
 
-export default function Contact() {
-  const { t } = useTranslation();
-
-  const [status, setStatus] = useState({ state: "idle", msg: "" });
+export default function ContactSection() {
+  const [status, setStatus] = useState({ state: 'idle', msg: '' });
   const [form, setForm] = useState({
-    name: "",
-    email: "",
-    company: "",
-    phone: "",
-    message: "",
+    name: '',
+    email: '',
+    company: '',
+    phone: '',
+    message: '',
     consent: false,
   });
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setForm((f) => ({ ...f, [name]: type === "checkbox" ? checked : value }));
+    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
-  const BACKEND_ENDPOINT = "/api/contact";
-
-  const handleSubmit = async (e) => {
+  const submitForm = async (e) => {
     e.preventDefault();
-    if (!form.consent) {
-      setStatus({ state: "error", msg: t("contact.status.requiredConsent") });
-      return;
-    }
+    if (!form.consent) return setStatus({ state: 'error', msg: 'Wymagana zgoda RODO.' });
 
     try {
-      setStatus({ state: "loading", msg: t("contact.status.sending") });
+      setStatus({ state: 'loading', msg: 'Wysyłanie...' });
 
-      const res = await fetch(BACKEND_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
 
-      if (!res.ok) throw new Error("Network error");
+      if (!res.ok) throw Error();
 
-      setStatus({ state: "success", msg: t("contact.status.ok") });
-      setForm({
-        name: "",
-        email: "",
-        company: "",
-        phone: "",
-        message: "",
-        consent: false,
-      });
+      setStatus({ state: 'success', msg: 'Wiadomość wysłana!' });
 
-    } catch (err) {
-      setStatus({ state: "error", msg: t("contact.status.error") });
+      setForm({ name: '', email: '', company: '', phone: '', message: '', consent: false });
+    } catch {
+      setStatus({ state: 'error', msg: 'Coś poszło nie tak.' });
     }
   };
 
-  const isDisabled =
-    !form.name ||
-    !form.email ||
-    !/\S+@\S+\.\S+/.test(form.email) ||
-    !form.message ||
-    !form.consent ||
-    status.state === "loading";
-
   return (
-    <section className="contact contact--right" id="contact">
-      <div className="contact__container">
-        <header className="contact__header">
-          <h1>{t("contact.title")}</h1>
-          <p>{t("contact.lead")}</p>
-        </header>
+    <section id="contact" className="contact-section">
+      <motion.div
+        className="contact-card"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+      >
+        {/* Header */}
+        <div className="contact-header">
+          <h2>
+            Skontaktuj się z nami. <span>Odpiszemy szybko.</span>
+          </h2>
+          <p>
+            Masz pytania dotyczące wolumenów, integracji, SLA lub oferty?
+            <br /> Zostaw wiadomość, wrócimy z odpowiedzią tak szybko jak to możliwe.
+          </p>
+        </div>
 
-        <form className="contact__form" onSubmit={handleSubmit} noValidate>
-          {/* Grid 2x2 */}
-          <div className="contact__grid">
+        <form className="contact-form" onSubmit={submitForm}>
+          <div className="two-col">
             <div className="field">
-              <label htmlFor="name">{t("contact.fields.name")} *</label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                placeholder={t("contact.placeholders.name")}
-                required
-                value={form.name}
-                onChange={onChange}
-                autoComplete="name"
-              />
+              <label>Imię i nazwisko *</label>
+              <input name="name" value={form.name} onChange={onChange} required />
             </div>
 
             <div className="field">
-              <label htmlFor="email">{t("contact.fields.email")} *</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder={t("contact.placeholders.email")}
-                required
-                value={form.email}
-                onChange={onChange}
-                autoComplete="email"
-              />
+              <label>E-mail *</label>
+              <input name="email" type="email" value={form.email} onChange={onChange} required />
             </div>
 
             <div className="field">
-              <label htmlFor="company">{t("contact.fields.company")}</label>
-              <input
-                id="company"
-                name="company"
-                type="text"
-                placeholder={t("contact.placeholders.company")}
-                value={form.company}
-                onChange={onChange}
-                autoComplete="organization"
-              />
+              <label>Firma</label>
+              <input name="company" value={form.company} onChange={onChange} />
             </div>
 
             <div className="field">
-              <label htmlFor="phone">{t("contact.fields.phone")}</label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                placeholder={t("contact.placeholders.phone")}
-                value={form.phone}
-                onChange={onChange}
-                autoComplete="tel"
-              />
+              <label>Telefon</label>
+              <input name="phone" value={form.phone} onChange={onChange} />
             </div>
           </div>
 
           <div className="field">
-            <label htmlFor="message">{t("contact.fields.message")} *</label>
-            <textarea
-              id="message"
-              name="message"
-              rows={6}
-              placeholder={t("contact.placeholders.message")}
-              required
-              value={form.message}
-              onChange={onChange}
-            />
+            <label>Wiadomość *</label>
+            <textarea name="message" value={form.message} onChange={onChange} required />
           </div>
 
-          <div className="contact__consent">
-            <label className="checkbox">
-              <input
-                type="checkbox"
-                name="consent"
-                checked={form.consent}
-                onChange={onChange}
-                required
-              />
-              <span>
-                <Trans i18nKey="contact.consent" />
-              </span>
-            </label>
-
+          <label className="consent">
             <input
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              className="hp"
-              aria-hidden="true"
+              type="checkbox"
+              name="consent"
+              checked={form.consent}
+              onChange={onChange}
+              required
             />
-          </div>
+            Wyrażam zgodę na przetwarzanie danych osobowych w celu kontaktu zwrotnego (RODO).
+          </label>
 
-          <div className="contact__actions">
-            <button className="contact__submit" type="submit" disabled={isDisabled}>
-              {status.state === "loading" ? t("contact.status.sending") : t("contact.buttons.send")}
-            </button>
+          <button className="contact-submit" disabled={status.state === 'loading'}>
+            {status.state === 'loading' ? 'Wysyłanie...' : 'Wyślij wiadomość'}
+          </button>
 
-            {status.state === "success" && (
-              <p className="contact__status contact__status--ok">{status.msg}</p>
-            )}
-            {status.state === "error" && (
-              <p className="contact__status contact__status--err">{status.msg}</p>
-            )}
-          </div>
+          {status.state === 'success' && <p className="form-status ok">{status.msg}</p>}
+          {status.state === 'error' && <p className="form-status error">{status.msg}</p>}
         </form>
-      </div>
+      </motion.div>
     </section>
   );
 }
