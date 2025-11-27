@@ -21,6 +21,7 @@ import AboutSection from './components/AboutSection';
 import ServicesOverview from './components/ServicesOverview';
 import FaqSection from './components/FaqSection';
 import ClientPanel from './components/ClientPanel';
+import KpiStrip from './components/KpiStrip';
 
 function App() {
   const lenisRef = useRef(null);
@@ -67,6 +68,7 @@ function App() {
       {/* <About /> */}
       {/* <ExtraServices /> */}
       <Why />
+      <KpiStrip />
       <ClientPanel />
       <FaqSection />
       {/* <ScrollStack /> */}
