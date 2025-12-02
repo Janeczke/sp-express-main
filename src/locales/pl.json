@@ -25,7 +25,10 @@
     "sponsors": "Sponsorzy",
     "why": "Dlaczego SPX",
     "contact": "Kontakt",
-    "login": "Zaloguj się"
+    "login": "Zaloguj się",
+    "problems": "Wyzwania",
+    "panel": "Panel klienta",
+    "faq": "Najczęstsze pytania"
   },
 
   "about": {
@@ -62,9 +65,9 @@
       "operators": "OPERATORÓW",
       "clients": "KLIENTÓW"
     }
-    },
+  },
 
-    "contact": {
+  "contact": {
     "title": "Kontakt",
     "lead": "Zostaw wiadomość – wrócimy z odpowiedzią tak szybko, jak to możliwe.",
     "fields": {
@@ -93,7 +96,7 @@
     "consent": "Wyrażam zgodę na przetwarzanie moich danych osobowych w celu kontaktu zwrotnego. (RODO)"
   },
 
-   "why": {
+  "why": {
     "title": "Usługi",
     "lead": "W SP Express rozumiemy, że sukces w e-commerce opiera się na wydajnej i bezproblemowej logistyce. Dlatego oferujemy kompleksowy pakiet usług, który skaluje się wraz z rozwojem Twojej firmy, jednocześnie minimalizując jej wpływ na środowisko. Nasze rozwiązania obejmują pełen łańcuch dostaw — od magazynu po drzwi klienta.",
     "steps": [
@@ -121,7 +124,7 @@
     "aria": "Logotypy partnerów logistycznych"
   },
 
-   "scrollstack": {
+  "scrollstack": {
     "title": "Dlaczego SPX?",
     "lead": "Z setek firm logistycznych na rynku, wybór tej właściwej może być trudny. W SP Express wyróżniamy się naszym unikalnym podejściem i konkretnymi przewagami.",
     "prev": "Poprzednia",

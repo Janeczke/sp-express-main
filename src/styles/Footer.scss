@@ -71,6 +71,7 @@ $accent: #007c00;
   height: auto;
   display: block;
   filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.9));
+  padding-top: 7px;
 }
 
 .footer__brand-text {
@@ -89,7 +90,6 @@ $accent: #007c00;
   font-size: 0.8rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: lighten($muted, 8%);
 }
 
 /* COLUMNS */
@@ -306,7 +306,7 @@ $accent: #007c00;
   }
 
   .footer__inner {
-    max-width: 1520px;
+    max-width: 1320px;
     gap: 2.8rem;
   }
 

@@ -22,7 +22,7 @@ const EXTRA_POINTS = [
 
 function SenderProblems() {
   return (
-    <section className="sender-problems">
+    <section className="sender-problems" id="sender-problems">
       <div className="sender-problems__inner">
         {/* LEWA STRONA */}
         <div className="sender-problems__content">

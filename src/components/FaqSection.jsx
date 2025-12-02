@@ -43,7 +43,7 @@ export default function FaqSection() {
   };
 
   return (
-    <section className="faq">
+    <section className="faq" id="faq">
       <div className="faq__inner">
         <header className="faq__header">
           <p className="faq__eyebrow">FAQ</p>

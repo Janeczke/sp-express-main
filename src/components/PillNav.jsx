@@ -10,10 +10,11 @@ export default function PillNav() {
   const { t } = useTranslation();
 
   const LINKS = [
+    { id: 'core-services', label: t('nav.services') },
     { id: 'about', label: t('nav.about') },
-    { id: 'spx', label: t('nav.services') },
-    { id: 'sponsors', label: t('nav.sponsors') },
-    { id: 'services', label: t('nav.why') },
+    { id: 'sender-problems', label: t('nav.problems') },
+    { id: 'client-panel', label: t('nav.panel') },
+    { id: 'faq', label: t('nav.faq') },
     { id: 'contact', label: t('nav.contact') },
   ];
 
@@ -36,14 +37,18 @@ export default function PillNav() {
     return () => document.removeEventListener('keydown', onEsc);
   }, [open]);
 
-  // helper do smooth scrolla
   const smoothScrollTo = (id, delay = 0) => {
     const el = document.getElementById(id);
     if (!el) return;
 
     const doScroll = () => {
+      // jeśli używasz Lenis – super
       if (window.lenis) {
-        window.lenis.scrollTo(el, { offset: 0 });
+        window.lenis.scrollTo(el, {
+          offset: 0,
+          duration: 1.0,
+          easing: (t) => 1 - Math.pow(1 - t, 3), // miękko
+        });
       } else {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -54,8 +59,10 @@ export default function PillNav() {
   };
 
   const handleNavClick = (id) => {
+    // zamknij panel
     setOpen(false);
-    smoothScrollTo(id, 0);
+    // daj przeglądarce 200–250 ms na zdjęcie blur / odpalenie Lenis
+    smoothScrollTo(id, 250);
   };
 
   return (
