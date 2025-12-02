@@ -76,8 +76,11 @@ function AboutSection() {
           <div className="about-section__header-grid">
             <div className="about-section__title-block">
               <h2 className="about-section__title">
-                Logistyka zaprojektowana
-                <span className="about-section__title-highlight"> dla nadawców masowych.</span>
+                Tworzymy logistykę,
+                <span className="about-section__title-highlight">
+                  {' '}
+                  która rośnie razem z Twoim wolumenem.
+                </span>
               </h2>
               <p className="about-section__lead">
                 SPX Logistics specjalizuje się w obsłudze nadawców masowych – od poczty adresowej po

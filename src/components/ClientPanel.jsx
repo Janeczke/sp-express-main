@@ -129,30 +129,6 @@ export default function ClientPanel() {
             </p>
           </div>
         </div>
-
-        <div className="client-panel__extra">
-          <p className="client-panel__extra-label">
-            Dla wybranych projektów obsługujemy także rozwiązania specjalne:
-          </p>
-          <div className="client-panel__extra-tags">
-            <a
-              className="client-panel__extra-tag"
-              href="https://sp-express.pl/palety/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Palety
-            </a>
-            <a
-              className="client-panel__extra-tag"
-              href="https://sp-express.pl/litepack/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LitePack
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );
