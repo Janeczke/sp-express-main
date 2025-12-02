@@ -60,12 +60,12 @@ export default function CoreServices() {
         <header className="core-services__header">
           <p className="core-services__eyebrow">Usługi SPX</p>
           <h2 className="core-services__title">
-            Co dokładnie robimy
+            Komplet usług logistycznych
             <span> dla masowych nadawców.</span>
           </h2>
           <p className="core-services__lead">
-            Łączymy przesyłki pocztowe, kurierskie, sieć operatorów i usługi dodatkowe w jedno
-            środowisko – tak, żebyś miał pełną kontrolę nad wolumenami, SLA i kosztami.
+            Obsługujemy wysokie wolumeny przesyłek — pocztowych, kurierskich oraz w modelach
+            hybrydowych. Jedno środowisko, jedno SLA, jedna odpowiedzialność.
           </p>
         </header>
 

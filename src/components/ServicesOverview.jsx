@@ -15,28 +15,8 @@ const SECTIONS = [
     imageAlt: 'Kim jesteśmy jako SPX Logistics',
   },
   {
-    id: 'postal',
-    order: '02',
-    label: 'Przesyłki pocztowe',
-    title: 'Duże wolumeny listów i przesyłek ekonomicznych',
-    description:
-      'Obsługujemy kampanie pocztowe, przesyłki ekonomiczne i listy masowe. Kontrolujemy SLA, wolumeny i koszty jednostkowe tak, aby każda wysyłka była policzalna i raportowalna.',
-    imageSrc: '/assets/services/postal.jpg',
-    imageAlt: 'Duże wolumeny listów i przesyłek ekonomicznych',
-  },
-  {
-    id: 'courier',
-    order: '03',
-    label: 'Przesyłki kurierskie',
-    title: 'Express delivery dla e-commerce i B2B',
-    description:
-      'Integrujemy wielu przewoźników kurierskich w jednym środowisku. System automatycznie dobiera najlepszą usługę pod kraj, wagę, czas doręczenia i Twoje wymagania serwisowe.',
-    imageSrc: '/assets/services/courier.jpg',
-    imageAlt: 'Express delivery dla e-commerce i B2B',
-  },
-  {
     id: 'network',
-    order: '04',
+    order: '02',
     label: 'Our Network',
     title: 'Sieć operatorów i magazynów',
     description:
@@ -46,13 +26,33 @@ const SECTIONS = [
   },
   {
     id: 'addons',
-    order: '05',
+    order: '03',
     label: 'Usługi dodatkowe',
     title: 'Fulfillment, zwroty, raporty',
     description:
       'Przygotowanie przesyłek, etykietowanie, integracje, obsługa zwrotów, raportowanie – wszystko, co dzieje się z paczką zanim i po tym, jak ją wyślemy.',
     imageSrc: '/assets/services/addons.jpg',
     imageAlt: 'Usługi dodatkowe w SPX',
+  },
+  {
+    id: 'postal',
+    order: '04',
+    label: 'Przesyłki pocztowe',
+    title: 'Duże wolumeny listów i przesyłek ekonomicznych',
+    description:
+      'Obsługujemy kampanie pocztowe, przesyłki ekonomiczne i listy masowe. Kontrolujemy SLA, wolumeny i koszty jednostkowe tak, aby każda wysyłka była policzalna i raportowalna.',
+    imageSrc: '/assets/services/postal.jpg',
+    imageAlt: 'Duże wolumeny listów i przesyłek ekonomicznych',
+  },
+  {
+    id: 'courier',
+    order: '05',
+    label: 'Przesyłki kurierskie',
+    title: 'Express delivery dla e-commerce i B2B',
+    description:
+      'Integrujemy wielu przewoźników kurierskich w jednym środowisku. System automatycznie dobiera najlepszą usługę pod kraj, wagę, czas doręczenia i Twoje wymagania serwisowe.',
+    imageSrc: '/assets/services/courier.jpg',
+    imageAlt: 'Express delivery dla e-commerce i B2B',
   },
   {
     id: 'contact',

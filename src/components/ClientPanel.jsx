@@ -58,7 +58,7 @@ export default function ClientPanel() {
               <div className="client-panel__screen-left">
                 <div className="client-panel__mini-card client-panel__mini-card--green">
                   <p className="client-panel__mini-label">Dzisiejsze wysyłki</p>
-                  <p className="client-panel__mini-value">12 480</p>
+                  <p className="client-panel__mini-value">1280</p>
                   <p className="client-panel__mini-meta">+18% vs ostatni tydzień</p>
                 </div>
 
